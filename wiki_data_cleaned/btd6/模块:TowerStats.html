@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>模块:TowerStats</title>
+</head>
+<body>
+<h1>模块:TowerStats</h1>
+<div><div>
+<p><i>此模块的文档可以在模块:TowerStats/doc创建</i>
+</p>
+</div>
+
+
+<div><pre><span><span>local</span> <span>p</span> <span>=</span> <span>{}</span>
+</span><span><span>function</span> <span>p</span><span>.</span><span>main</span><span>(</span><span>frame</span><span>)</span>
+</span><span>	<span>local</span> <span>tower</span> <span>=</span> <span>frame</span><span>.</span><span>args</span><span>[</span><span>1</span><span>]</span>
+</span><span>	<span>local</span> <span>key</span> <span>=</span> <span>nil</span> <span>-- 自动将key转成数字的垃圾lua</span>
+</span><span>	<span>local</span> <span>path</span> <span>=</span> <span>frame</span><span>.</span><span>args</span><span>[</span><span>2</span><span>]</span>
+</span><span>	<span>local</span> <span>num</span> <span>=</span> <span>tonumber</span><span>(</span><span>path</span><span>)</span>
+</span><span>	<span>if</span> <span>num</span> <span>and</span> <span>num</span> <span>&gt;=</span> <span>100</span> <span>then</span>
+</span><span>		<span>key</span> <span>=</span> <span>num</span>
+</span><span>	<span>else</span>
+</span><span>		<span>key</span> <span>=</span> <span>path</span>
+</span><span>	<span>end</span>
+</span><span>	<span>local</span> <span>towerData</span> <span>=</span> <span>mw</span><span>.</span><span>text</span><span>.</span><span>jsonDecode</span><span>(</span><span>mw</span><span>.</span><span>title</span><span>.</span><span>new</span><span>(</span><span>'module:TowerStats/'</span><span>..</span><span>tower</span><span>..</span><span>'.json'</span><span>):</span><span>getContent</span><span>())</span>
+</span><span>	<span>return</span> <span>towerData</span><span>[</span><span>key</span><span>]</span>
+</span><span><span>end</span>
+</span><span><span>return</span> <span>p</span>
+</span></pre></div></div>
+</body>
+</html>

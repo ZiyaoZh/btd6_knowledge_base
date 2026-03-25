@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>模块:Rounds</title>
+</head>
+<body>
+<h1>模块:Rounds</h1>
+<div><div>
+<p><i>此模块的文档可以在模块:Rounds/doc创建</i>
+</p>
+</div>
+
+
+<div><pre><span><span>-- 界面的灵感来源：http://topper64.co.uk/nk/btd6/rounds/regular</span>
+</span><span><span>-- 但代码不是，yeah</span>
+</span><span><span>local</span> <span>p</span> <span>=</span> <span>{}</span>
+</span><span><span>local</span> <span>incomeSet</span> <span>=</span> <span>{}</span>
+</span><span><span>local</span> <span>roundSet</span> <span>=</span> <span>""</span>
+</span><span><span>local</span> <span>superStartFrom</span> <span>=</span> <span>80</span>
+</span><span><span>local</span> <span>setIncomeSet</span> <span>=</span> <span>function</span><span>(</span><span>set</span><span>)</span>
+</span><span>	<span>local</span> <span>sets</span> <span>=</span> <span>mw</span><span>.</span><span>text</span><span>.</span><span>jsonDecode</span><span>(</span><span>mw</span><span>.</span><span>title</span><span>.</span><span>new</span><span>(</span><span>"Module:Rounds/IncomeSets.json"</span><span>):</span><span>getContent</span><span>())</span>
+</span><span>	<span>incomeSet</span> <span>=</span> <span>sets</span><span>[</span><span>set</span><span>]</span> <span>or</span> <span>sets</span><span>[</span><span>"Default"</span><span>]</span>
+</span><span><span>end</span>
+</span><span><span>local</span> <span>mround</span> <span>=</span> <span>function</span><span>(</span><span>num</span><span>,</span> <span>idp</span><span>)</span>
+</span><span>    <span>local</span> <span>mult</span> <span>=</span> <span>10</span> <span>^</span> <span>(</span><span>idp</span> <span>or</span> <span>0</span><span>)</span>
+</span><span>    <span>return</span> <span>math.floor</span><span>(</span><span>num</span> <span>*</span> <span>mult</span> <span>+</span> <span>0.5</span><span>)</span> <span>/</span> <span>mult</span>
+</span><span><span>end</span>
+</span><span><span>local</span> <span>bloons</span> <span>=</span> <span>{</span>
+</span><span>    <span>-- {总金钱, 外壳血量, {{子气球，子气球数}, ...}}</span>
+</span><span>    <span>-- 红气球的子气球为nil</span>
+</span><span>    <span>Red</span> <span>=</span> <span>{</span><span>1</span><span>,</span> <span>1</span><span>,</span> <span>nil</span><span>},</span>
+</span><span>    <span>Blue</span> <span>=</span> <span>{</span><span>2</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Red"</span><span>,</span> <span>1</span><span>}}},</span>
+</span><span>    <span>Green</span> <span>=</span> <span>{</span><span>3</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Blue"</span><span>,</span> <span>1</span><span>}}},</span>
+</span><span>    <span>Yellow</span> <span>=</span> <span>{</span><span>4</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Green"</span><span>,</span> <span>1</span><span>}}},</span>
+</span><span>    <span>Pink</span> <span>=</span> <span>{</span><span>5</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Yellow"</span><span>,</span> <span>1</span><span>}}},</span>
+</span><span>    <span>Black</span> <span>=</span> <span>{</span><span>11</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Pink"</span><span>,</span> <span>2</span><span>}}},</span>
+</span><span>    <span>White</span> <span>=</span> <span>{</span><span>11</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Pink"</span><span>,</span> <span>2</span><span>}}},</span>
+</span><span>    <span>Purple</span> <span>=</span> <span>{</span><span>11</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Pink"</span><span>,</span> <span>2</span><span>}}},</span>
+</span><span>    <span>Zebra</span> <span>=</span> <span>{</span><span>23</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Black"</span><span>,</span> <span>1</span><span>},</span> <span>{</span><span>"White"</span><span>,</span> <span>1</span><span>}}},</span>
+</span><span>    <span>Lead</span> <span>=</span> <span>{</span><span>23</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Black"</span><span>,</span> <span>2</span><span>}}},</span>
+</span><span>    <span>Rainbow</span> <span>=</span> <span>{</span><span>47</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Zebra"</span><span>,</span> <span>2</span><span>}}},</span>
+</span><span>    <span>Ceramic</span> <span>=</span> <span>{</span><span>95</span><span>,</span> <span>10</span><span>,</span> <span>{{</span><span>"Rainbow"</span><span>,</span> <span>2</span><span>}}},</span>
+</span><span>    <span>Moab</span> <span>=</span> <span>{</span><span>381</span><span>,</span> <span>200</span><span>,</span> <span>{{</span><span>"Ceramic"</span><span>,</span> <span>4</span><span>}}},</span>
+</span><span>    <span>Bfb</span> <span>=</span> <span>{</span><span>1525</span><span>,</span> <span>700</span><span>,</span> <span>{{</span><span>"Moab"</span><span>,</span> <span>4</span><span>}}},</span>
+</span><span>    <span>Zomg</span> <span>=</span> <span>{</span><span>6101</span><span>,</span> <span>4000</span><span>,</span> <span>{{</span><span>"Bfb"</span><span>,</span> <span>4</span><span>}}},</span>
+</span><span>    <span>Ddt</span> <span>=</span> <span>{</span><span>381</span><span>,</span> <span>400</span><span>,</span> <span>{{</span><span>"Ceramic"</span><span>,</span> <span>4</span><span>}}},</span>
+</span><span>    <span>Bad</span> <span>=</span> <span>{</span><span>13346</span><span>,</span> <span>20000</span><span>,</span> <span>{{</span><span>"Ddt"</span><span>,</span> <span>3</span><span>},</span> <span>{</span><span>"Zomg"</span><span>,</span> <span>2</span><span>}}}</span>
+</span><span><span>}</span>
+</span><span><span>local</span> <span>bloonsSuper</span> <span>=</span> <span>{</span>
+</span><span>    <span>-- {总金钱, 外壳血量, {{子气球，子气球数}, ...}}</span>
+</span><span>    <span>-- 红气球的子气球为nil</span>
+</span><span>    <span>Red</span> <span>=</span> <span>{</span><span>1</span><span>,</span> <span>1</span><span>,</span> <span>nil</span><span>},</span>
+</span><span>    <span>Blue</span> <span>=</span> <span>{</span><span>2</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Red"</span><span>,</span> <span>1</span><span>}}},</span>
+</span><span>    <span>Green</span> <span>=</span> <span>{</span><span>3</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Blue"</span><span>,</span> <span>1</span><span>}}},</span>
+</span><span>    <span>Yellow</span> <span>=</span> <span>{</span><span>4</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Green"</span><span>,</span> <span>1</span><span>}}},</span>
+</span><span>    <span>Pink</span> <span>=</span> <span>{</span><span>5</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Yellow"</span><span>,</span> <span>1</span><span>}}},</span>
+</span><span>    <span>Black</span> <span>=</span> <span>{</span><span>6</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Pink"</span><span>,</span> <span>1</span><span>}}},</span>
+</span><span>    <span>White</span> <span>=</span> <span>{</span><span>6</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Pink"</span><span>,</span> <span>1</span><span>}}},</span>
+</span><span>    <span>Purple</span> <span>=</span> <span>{</span><span>6</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Pink"</span><span>,</span> <span>1</span><span>}}},</span>
+</span><span>    <span>Zebra</span> <span>=</span> <span>{</span><span>7</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Black"</span><span>,</span> <span>1</span><span>}}},</span>
+</span><span>    <span>Lead</span> <span>=</span> <span>{</span><span>7</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Black"</span><span>,</span> <span>1</span><span>}}},</span>
+</span><span>    <span>Rainbow</span> <span>=</span> <span>{</span><span>8</span><span>,</span> <span>1</span><span>,</span> <span>{{</span><span>"Zebra"</span><span>,</span> <span>1</span><span>}}},</span>
+</span><span>    <span>Ceramic</span> <span>=</span> <span>{</span><span>95</span><span>,</span> <span>60</span><span>,</span> <span>{{</span><span>"Rainbow"</span><span>,</span> <span>1</span><span>}}},</span>
+</span><span>    <span>Moab</span> <span>=</span> <span>{</span><span>381</span><span>,</span> <span>200</span><span>,</span> <span>{{</span><span>"Ceramic"</span><span>,</span> <span>4</span><span>}}},</span>
+</span><span>    <span>Bfb</span> <span>=</span> <span>{</span><span>1525</span><span>,</span> <span>700</span><span>,</span> <span>{{</span><span>"Moab"</span><span>,</span> <span>4</span><span>}}},</span>
+</span><span>    <span>Zomg</span> <span>=</span> <span>{</span><span>6101</span><span>,</span> <span>4000</span><span>,</span> <span>{{</span><span>"Bfb"</span><span>,</span> <span>4</span><span>}}},</span>
+</span><span>    <span>Ddt</span> <span>=</span> <span>{</span><span>381</span><span>,</span> <span>400</span><span>,</span> <span>{{</span><span>"Ceramic"</span><span>,</span> <span>4</span><span>}}},</span>
+</span><span>    <span>Bad</span> <span>=</span> <span>{</span><span>13346</span><span>,</span> <span>20000</span><span>,</span> <span>{{</span><span>"Ddt"</span><span>,</span> <span>3</span><span>},</span> <span>{</span><span>"Zomg"</span><span>,</span> <span>2</span><span>}}}</span>
+</span><span><span>}</span>
+</span><span><span>local</span> <span>canFortified</span> <span>=</span> <span>function</span><span>(</span><span>bloon</span><span>)</span>
+</span><span>    <span>return</span> <span>string.find</span><span>(</span><span>"LeadCeramicMoabBfbZomgDdtBad"</span><span>,</span> <span>bloon</span><span>)</span> <span>~=</span> <span>nil</span>
+</span><span><span>end</span>
+</span><span><span>local</span> <span>isBlimp</span> <span>=</span> <span>function</span><span>(</span><span>bloon</span><span>)</span>
+</span><span>    <span>return</span> <span>string.find</span><span>(</span><span>"MoabBfbZomgDdtBad"</span><span>,</span> <span>bloon</span><span>)</span> <span>~=</span> <span>nil</span>
+</span><span><span>end</span>
+</span><span><span>local</span> <span>getEndOfRoundCash</span> <span>=</span> <span>function</span><span>(</span><span>round</span><span>)</span>
+</span><span>    <span>return</span> <span>100</span> <span>+</span> <span>round</span>
+</span><span><span>end</span>
+</span><span><span>local</span> <span>getCashPerPop</span> <span>=</span> <span>function</span><span>(</span><span>round</span><span>)</span>
+</span><span>    <span>for</span> <span>i</span><span>,</span> <span>threshold</span> <span>in</span> <span>ipairs</span><span>(</span><span>incomeSet</span><span>[</span><span>"thresholds"</span><span>])</span> <span>do</span>
+</span><span>        <span>if</span> <span>round</span> <span>&lt;=</span> <span>threshold</span><span>[</span><span>1</span><span>]</span> <span>then</span>
+</span><span>            <span>return</span> <span>threshold</span><span>[</span><span>2</span><span>]</span>
+</span><span>        <span>end</span>
+</span><span>    <span>end</span>
+</span><span>    <span>return</span> <span>incomeSet</span><span>[</span><span>"final"</span><span>]</span>
+</span><span><span>end</span>
+</span><span><span>local</span> <span>getBloonBaseName</span> <span>=</span> <span>function</span><span>(</span><span>bloon</span><span>)</span>
+</span><span>    <span>local</span> <span>base</span> <span>=</span> <span>string.gsub</span><span>(</span><span>string.gsub</span><span>(</span><span>string.gsub</span><span>(</span><span>bloon</span><span>,</span> <span>"Fortified"</span><span>,</span> <span>""</span><span>),</span> <span>"Regrow"</span><span>,</span> <span>""</span><span>),</span> <span>"Camo"</span><span>,</span> <span>""</span><span>)</span>
+</span><span>    <span>local</span> <span>isFortified</span> <span>=</span> <span>string.find</span><span>(</span><span>bloon</span><span>,</span> <span>"Fortified"</span><span>)</span> <span>~=</span> <span>nil</span>
+</span><span>    <span>return</span> <span>base</span><span>,</span> <span>isFortified</span>
+</span><span><span>end</span>
+</span><span><span>local</span> <span>getBloonBaseAndFileName</span> <span>=</span> <span>function</span><span>(</span><span>bloon</span><span>)</span>
+</span><span>    <span>local</span> <span>base</span> <span>=</span> <span>getBloonBaseName</span><span>(</span><span>bloon</span><span>)</span>
+</span><span>    <span>local</span> <span>file</span> <span>=</span> <span>bloon</span>
+</span><span>    <span>if</span> <span>isBlimp</span><span>(</span><span>base</span><span>)</span> <span>then</span>
+</span><span>        <span>file</span> <span>=</span> <span>string.gsub</span><span>(</span><span>bloon</span><span>,</span> <span>"Camo"</span><span>,</span> <span>""</span><span>)</span> <span>..</span> <span>"Icon"</span> <span>-- ddt需要去掉camo</span>
+</span><span>    <span>end</span>
+</span><span>    <span>return</span> <span>base</span><span>,</span> <span>file</span>
+</span><span><span>end</span>
+</span><span><span>local</span> <span>getBlimpHpMultiplier</span> <span>=</span> <span>function</span><span>(</span><span>round</span><span>)</span>
+</span><span>    <span>if</span> <span>round</span> <span>&lt;=</span> <span>80</span> <span>then</span>
+</span><span>        <span>return</span> <span>1</span>
+</span><span>    <span>end</span>
+</span><span>    <span>if</span> <span>round</span> <span>&lt;=</span> <span>100</span> <span>then</span>
+</span><span>        <span>return</span> <span>(</span><span>round</span> <span>-</span> <span>30</span><span>)</span> <span>/</span> <span>50</span>
+</span><span>    <span>end</span>
+</span><span>    <span>if</span> <span>round</span> <span>&lt;=</span> <span>124</span> <span>then</span>
+</span><span>        <span>return</span> <span>(</span><span>round</span> <span>-</span> <span>72</span><span>)</span> <span>/</span> <span>20</span>
+</span><span>    <span>end</span>
+</span><span>    <span>if</span> <span>round</span> <span>&lt;=</span> <span>150</span> <span>then</span>
+</span><span>        <span>return</span> <span>(</span><span>3</span> <span>*</span> <span>round</span> <span>-</span> <span>320</span><span>)</span> <span>/</span> <span>20</span>
+</span><span>    <span>end</span>
+</span><span>    <span>if</span> <span>round</span> <span>&lt;=</span> <span>250</span> <span>then</span>
+</span><span>        <span>return</span> <span>(</span><span>7</span> <span>*</span> <span>round</span> <span>-</span> <span>920</span><span>)</span> <span>/</span> <span>20</span>
+</span><span>    <span>end</span>
+</span><span>    <span>if</span> <span>round</span> <span>&lt;=</span> <span>300</span> <span>then</span>
+</span><span>        <span>return</span> <span>(</span><span>2</span> <span>*</span> <span>round</span> <span>-</span> <span>417</span><span>)</span> <span>/</span> <span>2</span>
+</span><span>    <span>end</span>
+</span><span>    <span>if</span> <span>round</span> <span>&lt;=</span> <span>400</span> <span>then</span>
+</span><span>        <span>return</span> <span>(</span><span>3</span> <span>*</span> <span>round</span> <span>-</span> <span>717</span><span>)</span> <span>/</span> <span>2</span>
+</span><span>    <span>end</span>
+</span><span>    <span>if</span> <span>round</span> <span>&lt;=</span> <span>500</span> <span>then</span>
+</span><span>        <span>return</span> <span>(</span><span>5</span> <span>*</span> <span>round</span> <span>-</span> <span>1517</span><span>)</span> <span>/</span> <span>2</span>
+</span><span>    <span>end</span>
+</span><span>    <span>return</span> <span>(</span><span>10</span> <span>*</span> <span>round</span> <span>-</span> <span>4017</span><span>)</span> <span>/</span> <span>2</span>
+</span><span><span>end</span>
+</span><span><span>local</span> <span>getBloonRbe</span>
+</span><span><span>getBloonRbe</span> <span>=</span> <span>function</span><span>(</span><span>bloon</span><span>,</span> <span>round</span><span>,</span> <span>isFortified</span><span>)</span>
+</span><span>    <span>if</span> <span>bloon</span> <span>==</span> <span>"Red"</span> <span>then</span>
+</span><span>        <span>return</span> <span>1</span>
+</span><span>    <span>end</span> <span>-- 红气球直接返回1</span>
+</span><span>    <span>local</span> <span>b</span> <span>=</span> <span>{}</span>
+</span><span>    <span>if</span> <span>round</span> <span>&gt;</span> <span>superStartFrom</span> <span>then</span>
+</span><span>        <span>b</span> <span>=</span> <span>bloonsSuper</span>
+</span><span>    <span>else</span>
+</span><span>        <span>b</span> <span>=</span> <span>bloons</span>
+</span><span>    <span>end</span>
+</span><span>    <span>local</span> <span>rbe</span> <span>=</span> <span>b</span><span>[</span><span>bloon</span><span>][</span><span>2</span><span>]</span>
+</span><span>    <span>if</span> <span>isBlimp</span><span>(</span><span>bloon</span><span>)</span> <span>then</span>
+</span><span>        <span>rbe</span> <span>=</span> <span>rbe</span> <span>*</span> <span>getBlimpHpMultiplier</span><span>(</span><span>round</span><span>)</span>
+</span><span>    <span>end</span>
+</span><span>    <span>if</span> <span>isFortified</span> <span>then</span>
+</span><span>        <span>if</span> <span>bloon</span> <span>==</span> <span>"Lead"</span> <span>then</span>
+</span><span>            <span>rbe</span> <span>=</span> <span>rbe</span> <span>*</span> <span>4</span>
+</span><span>        <span>else</span>
+</span><span>            <span>rbe</span> <span>=</span> <span>rbe</span> <span>*</span> <span>2</span>
+</span><span>        <span>end</span>
+</span><span>    <span>end</span>
+</span><span>    <span>for</span> <span>i</span><span>,</span> <span>subs</span> <span>in</span> <span>ipairs</span><span>(</span><span>b</span><span>[</span><span>bloon</span><span>][</span><span>3</span><span>])</span> <span>do</span>
+</span><span>        <span>rbe</span> <span>=</span> <span>rbe</span> <span>+</span> <span>getBloonRbe</span><span>(</span><span>subs</span><span>[</span><span>1</span><span>],</span> <span>round</span><span>,</span> <span>(</span><span>isFortified</span> <span>and</span> <span>canFortified</span><span>(</span><span>subs</span><span>[</span><span>1</span><span>])))</span> <span>*</span> <span>subs</span><span>[</span><span>2</span><span>]</span>
+</span><span>    <span>end</span>
+</span><span>    <span>return</span> <span>rbe</span>
+</span><span><span>end</span>
+</span><span><span>local</span> <span>getRoundCash</span> <span>=</span> <span>function</span><span>(</span><span>round</span><span>,</span> <span>roundTable</span><span>)</span>
+</span><span>    <span>local</span> <span>cash</span> <span>=</span> <span>0</span>
+</span><span>    <span>local</span> <span>b</span>
+</span><span>    <span>if</span> <span>round</span> <span>&gt;</span> <span>superStartFrom</span> <span>then</span>
+</span><span>        <span>b</span> <span>=</span> <span>bloonsSuper</span>
+</span><span>    <span>else</span>
+</span><span>        <span>b</span> <span>=</span> <span>bloons</span>
+</span><span>    <span>end</span>
+</span><span>    <span>for</span> <span>i</span><span>,</span> <span>emission</span> <span>in</span> <span>ipairs</span><span>(</span><span>roundTable</span><span>)</span> <span>do</span>
+</span><span>        <span>local</span> <span>base</span> <span>=</span> <span>getBloonBaseName</span><span>(</span><span>emission</span><span>[</span><span>'bloon'</span><span>])</span>
+</span><span>        <span>cash</span> <span>=</span> <span>cash</span> <span>+</span> <span>b</span><span>[</span><span>base</span><span>][</span><span>1</span><span>]</span> <span>*</span> <span>getCashPerPop</span><span>(</span><span>round</span><span>)</span> <span>*</span> <span>emission</span><span>[</span><span>'count'</span><span>]</span>
+</span><span>    <span>end</span>
+</span><span>    <span>if</span> <span>roundSet</span> <span>==</span> <span>"EnduranceRoundSet"</span> <span>then</span>
+</span><span>        <span>return</span> <span>cash</span>
+</span><span>    <span>end</span>
+</span><span>    <span>return</span> <span>cash</span> <span>+</span> <span>getEndOfRoundCash</span><span>(</span><span>round</span><span>)</span>
+</span><span><span>end</span>
+</span><span><span>local</span> <span>getRoundXp</span> <span>=</span> <span>function</span><span>(</span><span>round</span><span>)</span>
+</span><span>    <span>if</span> <span>round</span> <span>&lt;=</span> <span>20</span> <span>then</span>
+</span><span>        <span>return</span> <span>round</span> <span>*</span> <span>20</span> <span>+</span> <span>20</span>
+</span><span>    <span>end</span>
+</span><span>    <span>if</span> <span>round</span> <span>&lt;=</span> <span>50</span> <span>then</span>
+</span><span>        <span>return</span> <span>round</span> <span>*</span> <span>40</span> <span>-</span> <span>380</span>
+</span><span>    <span>end</span>
+</span><span>    <span>return</span> <span>round</span> <span>*</span> <span>90</span> <span>-</span> <span>2880</span>
+</span><span><span>end</span>
+</span><span><span>local</span> <span>getRoundRbe</span> <span>=</span> <span>function</span><span>(</span><span>round</span><span>,</span> <span>roundTable</span><span>)</span>
+</span><span>    <span>local</span> <span>rbe</span> <span>=</span> <span>0</span>
+</span><span>    <span>local</span> <span>b</span>
+</span><span>    <span>if</span> <span>round</span> <span>&gt;</span> <span>superStartFrom</span> <span>then</span>
+</span><span>        <span>b</span> <span>=</span> <span>bloonsSuper</span>
+</span><span>    <span>else</span>
+</span><span>        <span>b</span> <span>=</span> <span>bloons</span>
+</span><span>    <span>end</span>
+</span><span>    <span>for</span> <span>i</span><span>,</span> <span>emission</span> <span>in</span> <span>ipairs</span><span>(</span><span>roundTable</span><span>)</span> <span>do</span>
+</span><span>        <span>local</span> <span>base</span><span>,</span> <span>isFortified</span> <span>=</span> <span>getBloonBaseName</span><span>(</span><span>emission</span><span>[</span><span>'bloon'</span><span>])</span>
+</span><span>        <span>rbe</span> <span>=</span> <span>rbe</span> <span>+</span> <span>getBloonRbe</span><span>(</span><span>base</span><span>,</span> <span>round</span><span>,</span> <span>isFortified</span><span>)</span> <span>*</span> <span>emission</span><span>[</span><span>'count'</span><span>]</span>
+</span><span>    <span>end</span>
+</span><span>    <span>return</span> <span>rbe</span>
+</span><span><span>end</span>
+</span><span><span>local</span> <span>getRoundLength</span> <span>=</span> <span>function</span><span>(</span><span>round</span><span>,</span> <span>roundTable</span><span>)</span>
+</span><span>    <span>local</span> <span>endTime</span> <span>=</span> <span>0</span>
+</span><span>    <span>for</span> <span>i</span><span>,</span> <span>emission</span> <span>in</span> <span>ipairs</span><span>(</span><span>roundTable</span><span>)</span> <span>do</span>
+</span><span>        <span>if</span> <span>emission</span><span>[</span><span>'end'</span><span>]</span> <span>&gt;</span> <span>endTime</span> <span>then</span>
+</span><span>            <span>endTime</span> <span>=</span> <span>emission</span><span>[</span><span>'end'</span><span>]</span>
+</span><span>        <span>end</span>
+</span><span>    <span>end</span>
+</span><span>    <span>return</span> <span>endTime</span>
+</span><span><span>end</span>
+</span><span><span>local</span> <span>roundTableHead</span> <span>=</span> <span>[=[{|class="roundtable" meta-roundset="%s" style="width:100%%;border:2px solid #000;text-align:center"</span>
+</span><span><span>|-style="background:#EAECF0"</span>
+</span><span><span>|style="width:8%%;border: 2px solid #000"|'''回合'''</span>
+</span><span><span>|style="width:23%%;border: 2px solid #000"|'''金币'''</span>
+</span><span><span>|style="width:23%%;border: 2px solid #000"|'''经验'''</span>
+</span><span><span>|style="width:23%%;border: 2px solid #000"|'''RBE'''</span>
+</span><span><span>|style="width:23%%;border: 2px solid #000"|'''时间/s''']=]</span>
+</span><span><span>local</span> <span>roundTableStats</span> <span>=</span> <span>[=[</span>
+</span><span><span>|- class="roundtableline" data-round="%d" data-meta="1"</span>
+</span><span><span>| style="border: 1px solid #888" | %s</span>
+</span><span><span>| style="border: 1px solid #888" | %s</span>
+</span><span><span>| style="border: 1px solid #888" | %s</span>
+</span><span><span>| style="border: 1px solid #888" | %s</span>
+</span><span><span>| style="border: 1px solid #888" | %s]=]</span>
+</span><span><span>local</span> <span>roundTableBar</span> <span>=</span> <span>[=[|- class="roundtableline" data-round="%d"</span>
+</span><span><span>| [[file:%s.png|15px]]x%d</span>
+</span><span><span>| colspan="4" style="padding:0 10px 0 10px" | &lt;span class="popup"&gt;&lt;span style="display:block;width:calc(%f%% + 20px);margin-left:calc(%f%% - 10px)"&gt;&lt;div class="bloon-bar bloon-bar-%s"&gt;&lt;/div&gt;&lt;/span&gt;&lt;span style="display:none;width:auto;" data-size="500"&gt;&lt;div style="line-height:20px;font-size:12px"&gt;%.4fs-%.4fs&lt;/div&gt;&lt;/span&gt;&lt;/span&gt;]=]</span>
+</span><span><span>local</span> <span>roundTableTail</span> <span>=</span> <span>"|}"</span>
+</span><span><span>-- 方便读取最后一回合而使用</span>
+</span><span><span>local</span> <span>maxEndRound</span> <span>=</span> <span>'&lt;div id="max-end-round" style="display:none"&gt;%d&lt;/div&gt;'</span>
+</span><span><span>function</span> <span>p</span><span>.</span><span>rounds</span><span>(</span><span>frame</span><span>)</span>
+</span><span>	<span>-- initialize</span>
+</span><span>    <span>roundSet</span> <span>=</span> <span>frame</span><span>.</span><span>args</span><span>[</span><span>1</span><span>]</span>
+</span><span>    <span>if</span> <span>string.find</span><span>(</span><span>roundSet</span><span>,</span> <span>"Rogue"</span><span>,</span> <span>1</span><span>,</span> <span>true</span><span>)</span> <span>then</span>
+</span><span>		<span>superStartFrom</span> <span>=</span> <span>30</span>
+</span><span>	<span>end</span>
+</span><span>    <span>local</span> <span>rounds</span> <span>=</span> <span>mw</span><span>.</span><span>text</span><span>.</span><span>jsonDecode</span><span>(</span><span>mw</span><span>.</span><span>title</span><span>.</span><span>new</span><span>(</span><span>"Module:Rounds/"</span> <span>..</span> <span>roundSet</span> <span>..</span> <span>".json"</span><span>):</span><span>getContent</span><span>())</span>
+</span><span>    <span>setIncomeSet</span><span>(</span><span>rounds</span><span>[</span><span>"IncomeSet"</span><span>])</span>
+</span><span>    <span>-- calculate</span>
+</span><span>    <span>local</span> <span>lines</span> <span>=</span> <span>{</span><span>string.format</span><span>(</span><span>roundTableHead</span><span>,</span> <span>roundSet</span><span>)}</span>
+</span><span>    <span>for</span> <span>i</span><span>,</span> <span>round</span> <span>in</span> <span>ipairs</span><span>(</span><span>rounds</span><span>)</span> <span>do</span>
+</span><span>        <span>local</span> <span>roundNumber</span><span>,</span> <span>roundCash</span><span>,</span> <span>roundXp</span><span>,</span> <span>roundRbe</span><span>,</span> <span>roundLength</span> <span>=</span> <span>i</span><span>,</span> <span>getRoundCash</span><span>(</span><span>i</span><span>,</span> <span>round</span><span>),</span>
+</span><span>            <span>getRoundXp</span><span>(</span><span>i</span><span>),</span> <span>getRoundRbe</span><span>(</span><span>i</span><span>,</span> <span>round</span><span>),</span> <span>getRoundLength</span><span>(</span><span>i</span><span>,</span> <span>round</span><span>)</span>
+</span><span>        <span>table.insert</span><span>(</span><span>lines</span><span>,</span> <span>string.format</span><span>(</span><span>roundTableStats</span><span>,</span> <span>roundNumber</span><span>,</span> <span>roundNumber</span><span>,</span> <span>roundCash</span><span>,</span> <span>roundXp</span><span>,</span> <span>roundRbe</span><span>,</span>
+</span><span>            <span>mround</span><span>(</span><span>roundLength</span> <span>/</span> <span>60</span><span>,</span> <span>4</span><span>)))</span>
+</span><span>        <span>for</span> <span>j</span><span>,</span> <span>emission</span> <span>in</span> <span>ipairs</span><span>(</span><span>round</span><span>)</span> <span>do</span>
+</span><span>            <span>local</span> <span>baseName</span><span>,</span> <span>fileName</span> <span>=</span> <span>getBloonBaseAndFileName</span><span>(</span><span>emission</span><span>[</span><span>'bloon'</span><span>])</span>
+</span><span>            <span>table.insert</span><span>(</span><span>lines</span><span>,</span> <span>string.format</span><span>(</span><span>roundTableBar</span><span>,</span> <span>roundNumber</span><span>,</span> <span>fileName</span><span>,</span> <span>emission</span><span>[</span><span>'count'</span><span>],</span>
+</span><span>                <span>(</span><span>emission</span><span>[</span><span>'end'</span><span>]</span> <span>-</span> <span>emission</span><span>[</span><span>'start'</span><span>])</span> <span>/</span> <span>roundLength</span> <span>*</span> <span>100</span><span>,</span> <span>emission</span><span>[</span><span>'start'</span><span>]</span> <span>/</span> <span>roundLength</span> <span>*</span> <span>100</span><span>,</span>
+</span><span>                <span>baseName</span><span>,</span> <span>mround</span><span>(</span><span>emission</span><span>[</span><span>'start'</span><span>]</span> <span>/</span> <span>60</span><span>,</span> <span>4</span><span>),</span> <span>mround</span><span>(</span><span>emission</span><span>[</span><span>'end'</span><span>]</span> <span>/</span> <span>60</span><span>,</span> <span>4</span><span>)))</span>
+</span><span>        <span>end</span>
+</span><span>    <span>end</span>
+</span><span>    <span>table.insert</span><span>(</span><span>lines</span><span>,</span> <span>roundTableTail</span><span>)</span>
+</span><span>    <span>table.insert</span><span>(</span><span>lines</span><span>,</span> <span>string.format</span><span>(</span><span>maxEndRound</span><span>,</span> <span>#</span><span>rounds</span><span>))</span>
+</span><span>    <span>return</span> <span>table.concat</span><span>(</span><span>lines</span><span>,</span> <span>'</span><span>\n</span><span>'</span><span>)</span>
+</span><span><span>end</span>
+</span><span><span>return</span> <span>p</span>
+</span><span><span>-- p.rounds({ args = { "DefaultRoundSet" } })</span>
+</span></pre></div></div>
+</body>
+</html>

@@ -27,6 +27,20 @@ DEFAULT_INDEX_CORPUS = Path("wiki_data_second_cleaned/btd6")
 NUMERIC_TERM_RE = re.compile(r"^[+-]?\d+(?:[.,:/-]\d+)*$")
 BLOCK_SPLIT_RE = re.compile(r"\n{2,}|(?<=[。！？!?])\s+")
 MAX_PARAGRAPH_CHARS = 1200
+MIN_INDEX_TEXT_CHARS = 80
+NOISY_INDEX_PATH_PREFIXES = (
+    "特殊:",
+    "模板:",
+    "模块:",
+    "分类:",
+    "文件:",
+    "MediaWiki:",
+    "Widget:",
+    "气球塔防6:",
+)
+NOISY_INDEX_FILE_NAMES = {
+    "index.php.html",
+}
 NOISY_PAGE_TERMS = (
     "首页",
     "分类:",
@@ -47,6 +61,13 @@ def iter_html_files(root: Path) -> Iterable[Path]:
             path = Path(current_root) / file_name
             if path.suffix.lower() == ".html":
                 yield path
+
+
+def should_skip_index_path(rel_path: str) -> bool:
+    path = Path(rel_path)
+    if path.name in NOISY_INDEX_FILE_NAMES:
+        return True
+    return any(part.startswith(NOISY_INDEX_PATH_PREFIXES) for part in path.parts)
 
 
 def normalize_text(text: str) -> str:
@@ -362,16 +383,23 @@ def build_index(corpus_dir: Path, db_path: Path, second_clean_output: Path = DEF
 
     total_docs = 0
     indexed_docs = 0
+    skipped_noise_docs = 0
+    skipped_short_docs = 0
 
     for html_file in iter_html_files(corpus_dir):
         total_docs += 1
+        rel_path = str(html_file.relative_to(corpus_dir))
+        if should_skip_index_path(rel_path):
+            skipped_noise_docs += 1
+            continue
 
         raw = html_file.read_text(encoding="utf-8", errors="ignore")
         title, text = extract_index_fields(raw)
         if not text:
             continue
-
-        rel_path = str(html_file.relative_to(corpus_dir))
+        if len(text) < MIN_INDEX_TEXT_CHARS:
+            skipped_short_docs += 1
+            continue
 
         output_file = second_clean_output / rel_path
         output_file.parent.mkdir(parents=True, exist_ok=True)
@@ -410,6 +438,7 @@ def build_index(corpus_dir: Path, db_path: Path, second_clean_output: Path = DEF
     conn.close()
     print(
         f"Build completed. scanned={total_docs}, indexed={indexed_docs}, "
+        f"skipped_noise={skipped_noise_docs}, skipped_short={skipped_short_docs}, "
         f"db={db_path}, second_clean_output={second_clean_output}"
     )
 
@@ -427,16 +456,23 @@ def build_index_from_second_clean(corpus_dir: Path, db_path: Path) -> None:
 
     total_docs = 0
     indexed_docs = 0
+    skipped_noise_docs = 0
+    skipped_short_docs = 0
 
     for html_file in iter_html_files(corpus_dir):
         total_docs += 1
+        rel_path = str(html_file.relative_to(corpus_dir))
+        if should_skip_index_path(rel_path):
+            skipped_noise_docs += 1
+            continue
 
         raw = html_file.read_text(encoding="utf-8", errors="ignore")
         title, text = extract_index_fields(raw)
         if not text:
             continue
-
-        rel_path = str(html_file.relative_to(corpus_dir))
+        if len(text) < MIN_INDEX_TEXT_CHARS:
+            skipped_short_docs += 1
+            continue
 
         cur = conn.execute(
             """
@@ -471,6 +507,7 @@ def build_index_from_second_clean(corpus_dir: Path, db_path: Path) -> None:
     conn.close()
     print(
         f"Build completed. scanned={total_docs}, indexed={indexed_docs}, "
+        f"skipped_noise={skipped_noise_docs}, skipped_short={skipped_short_docs}, "
         f"db={db_path}, source_corpus={corpus_dir}"
     )
 

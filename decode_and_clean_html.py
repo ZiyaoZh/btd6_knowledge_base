@@ -1,6 +1,8 @@
 import argparse
 import os
 import shutil
+import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Dict, Iterable
 from urllib.parse import unquote
@@ -57,6 +59,21 @@ REMOVE_SELECTORS = [
     ".mw-authority-control",
     "#toc",
 ]
+
+NOISY_PATH_PREFIXES = (
+    "特殊:",
+    "模板:",
+    "模块:",
+    "分类:",
+    "文件:",
+    "MediaWiki:",
+    "Widget:",
+    "气球塔防6:",
+)
+
+NOISY_FILE_NAMES = {
+    "index.php.html",
+}
 
 DROP_TAGS = {
     "script",
@@ -227,6 +244,12 @@ def iter_files(root: Path) -> Iterable[Path]:
             yield Path(current_root) / file_name
 
 
+def should_skip_decoded_path(path: Path) -> bool:
+    if path.name in NOISY_FILE_NAMES:
+        return True
+    return any(part.startswith(NOISY_PATH_PREFIXES) for part in path.parts)
+
+
 def build_path_map(input_root: Path, output_root: Path) -> Dict[Path, Path]:
     mapping: Dict[Path, Path] = {input_root: output_root}
     for current_root, dirs, _ in os.walk(input_root):
@@ -251,6 +274,70 @@ def build_path_map(input_root: Path, output_root: Path) -> Dict[Path, Path]:
     return mapping
 
 
+def write_text_atomic(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_name(
+        f"{path.name}.tmp.{os.getpid()}.{threading.get_ident()}"
+    )
+    tmp_path.write_text(text, encoding="utf-8")
+    tmp_path.replace(path)
+
+
+def copy_file_atomic(src_file: Path, dst_file: Path) -> None:
+    dst_file.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = dst_file.with_name(
+        f"{dst_file.name}.tmp.{os.getpid()}.{threading.get_ident()}"
+    )
+    shutil.copy2(src_file, tmp_path)
+    tmp_path.replace(dst_file)
+
+
+def process_file_task(
+    src_file: Path,
+    dst_file: Path,
+    source_rel_path: str,
+    *,
+    cleaner,
+    llm_clean_strict: bool,
+) -> Dict[str, int]:
+    if src_file.suffix.lower() == ".html":
+        raw = src_file.read_text(encoding="utf-8", errors="ignore")
+        cleaned = clean_html_content(raw)
+        llm_cleaned_count = 0
+        llm_failed_count = 0
+        if cleaner is not None:
+            try:
+                cleaned = cleaner.clean_html(
+                    cleaned,
+                    title=extract_html_title(cleaned),
+                    source_path=source_rel_path,
+                )
+                llm_cleaned_count = 1
+            except Exception as exc:
+                llm_failed_count = 1
+                if llm_clean_strict:
+                    raise
+                print(
+                    "LLM clean failed, fallback to deterministic clean: "
+                    f"{src_file} ({type(exc).__name__}: {exc})"
+                )
+        write_text_atomic(dst_file, cleaned)
+        return {
+            "cleaned_html": 1,
+            "llm_cleaned_html": llm_cleaned_count,
+            "llm_failed_html": llm_failed_count,
+            "copied_other_files": 0,
+        }
+
+    copy_file_atomic(src_file, dst_file)
+    return {
+        "cleaned_html": 0,
+        "llm_cleaned_html": 0,
+        "llm_failed_html": 0,
+        "copied_other_files": 1,
+    }
+
+
 def transform_dataset(
     input_root: Path,
     output_root: Path,
@@ -260,21 +347,30 @@ def transform_dataset(
     llm_clean_max_chars: int | None = None,
     llm_clean_overlap_chars: int | None = None,
     llm_clean_strict: bool = False,
+    workers: int = 1,
+    resume_output: bool = False,
 ) -> None:
     if not input_root.exists() or not input_root.is_dir():
         raise ValueError(f"Input directory not found: {input_root}")
 
-    if output_root.exists() and any(output_root.iterdir()):
+    if output_root.exists() and any(output_root.iterdir()) and not resume_output:
         raise ValueError(f"Output directory is not empty: {output_root}")
 
+    workers = max(1, workers)
     output_root.mkdir(parents=True, exist_ok=True)
+    if resume_output:
+        for tmp_file in output_root.rglob("*.tmp.*"):
+            tmp_file.unlink()
+
     mapping = build_path_map(input_root, output_root)
 
     html_count = 0
     llm_cleaned_count = 0
     llm_failed_count = 0
     copied_count = 0
+    skipped_noise_count = 0
     skipped_duplicate_count = 0
+    skipped_existing_count = 0
     cleaner = None
 
     if llm_clean:
@@ -288,38 +384,76 @@ def transform_dataset(
             )
         )
 
+    planned_outputs: set[Path] = set()
+    tasks: list[tuple[Path, Path, str]] = []
     for src_file in iter_files(input_root):
         src_parent = src_file.parent
         dst_parent = mapping[src_parent]
 
         decoded_name = decode_component(src_file.name)
         dst_file = dst_parent / decoded_name
+        decoded_rel_path = dst_file.relative_to(output_root)
 
-        if dst_file.exists():
+        if should_skip_decoded_path(decoded_rel_path):
+            skipped_noise_count += 1
+            continue
+
+        if dst_file in planned_outputs:
             skipped_duplicate_count += 1
             continue
 
-        if src_file.suffix.lower() == ".html":
-            raw = src_file.read_text(encoding="utf-8", errors="ignore")
-            cleaned = clean_html_content(raw)
-            if cleaner is not None:
+        planned_outputs.add(dst_file)
+
+        if resume_output and dst_file.exists():
+            skipped_existing_count += 1
+            continue
+
+        tasks.append((src_file, dst_file, str(src_file.relative_to(input_root).as_posix())))
+
+    def apply_result(result: Dict[str, int]) -> None:
+        nonlocal html_count, llm_cleaned_count, llm_failed_count, copied_count
+        html_count += result["cleaned_html"]
+        llm_cleaned_count += result["llm_cleaned_html"]
+        llm_failed_count += result["llm_failed_html"]
+        copied_count += result["copied_other_files"]
+
+    total_tasks = len(tasks)
+    if workers == 1 or total_tasks <= 1:
+        for index, (src_file, dst_file, source_rel_path) in enumerate(tasks, start=1):
+            result = process_file_task(
+                src_file,
+                dst_file,
+                source_rel_path,
+                cleaner=cleaner,
+                llm_clean_strict=llm_clean_strict,
+            )
+            apply_result(result)
+            if total_tasks and (index % 10 == 0 or index == total_tasks):
+                print(f"Progress: processed={index}/{total_tasks}")
+    else:
+        print(f"Starting parallel clean: workers={workers}, tasks={total_tasks}")
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            futures = [
+                executor.submit(
+                    process_file_task,
+                    src_file,
+                    dst_file,
+                    source_rel_path,
+                    cleaner=cleaner,
+                    llm_clean_strict=llm_clean_strict,
+                )
+                for src_file, dst_file, source_rel_path in tasks
+            ]
+            for index, future in enumerate(as_completed(futures), start=1):
                 try:
-                    cleaned = cleaner.clean_html(
-                        cleaned,
-                        title=extract_html_title(cleaned),
-                        source_path=str(src_file.relative_to(input_root).as_posix()),
-                    )
-                    llm_cleaned_count += 1
-                except Exception as exc:
-                    llm_failed_count += 1
-                    if llm_clean_strict:
-                        raise
-                    print(f"LLM clean failed, fallback to deterministic clean: {src_file} ({type(exc).__name__}: {exc})")
-            dst_file.write_text(cleaned, encoding="utf-8")
-            html_count += 1
-        else:
-            shutil.copy2(src_file, dst_file)
-            copied_count += 1
+                    result = future.result()
+                except Exception:
+                    for pending in futures:
+                        pending.cancel()
+                    raise
+                apply_result(result)
+                if index % 10 == 0 or index == total_tasks:
+                    print(f"Progress: processed={index}/{total_tasks}")
 
     print(
         "Done. "
@@ -327,7 +461,9 @@ def transform_dataset(
         f"llm_cleaned_html={llm_cleaned_count}, "
         f"llm_failed_html={llm_failed_count}, "
         f"copied_other_files={copied_count}, "
-        f"skipped_duplicate_decoded_names={skipped_duplicate_count}"
+        f"skipped_noise_files={skipped_noise_count}, "
+        f"skipped_duplicate_decoded_names={skipped_duplicate_count}, "
+        f"skipped_existing_files={skipped_existing_count}"
     )
     print(f"Output: {output_root}")
 
@@ -376,6 +512,17 @@ def main() -> None:
         action="store_true",
         help="Fail the whole cleaning run if one LLM chunk/page fails. By default deterministic cleaned HTML is kept for failed pages.",
     )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="Parallel worker count for file cleaning. Useful for LLM cleaning because requests are I/O-bound.",
+    )
+    parser.add_argument(
+        "--resume-output",
+        action="store_true",
+        help="Allow a non-empty output directory and skip destination files that already exist.",
+    )
 
     args = parser.parse_args()
     input_root = Path(args.input)
@@ -388,6 +535,8 @@ def main() -> None:
         llm_clean_max_chars=args.llm_clean_max_chars,
         llm_clean_overlap_chars=args.llm_clean_overlap_chars,
         llm_clean_strict=args.llm_clean_strict,
+        workers=args.workers,
+        resume_output=args.resume_output,
     )
 
 

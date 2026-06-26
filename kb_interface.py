@@ -6,7 +6,7 @@ import shutil
 from pathlib import Path
 from typing import Any, Dict, List
 
-from search_framework import extract_paragraphs_for_file, search_file_paths
+from search_framework import extract_paragraphs_for_file, search_file_candidates, search_file_paths
 
 
 DEFAULT_CLEAN_CORPUS = Path("wiki_data_cleaned/btd6")
@@ -74,6 +74,31 @@ def interface_search(
         top_k=top_n,
         corpus_dir=corpus_dir,
         alias_file=alias_file,
+    )
+
+
+def interface_search_with_metadata(
+    query: str,
+    top_n: int,
+    db_path: Path,
+    corpus_dir: Path,
+    alias_file: Path | None,
+    query_variants: List[str] | None = None,
+    entity_terms: List[str] | None = None,
+    mechanic_terms: List[str] | None = None,
+    upgrade_terms: List[str] | None = None,
+) -> List[dict]:
+    """Interface 2b: multi-variant search -> scored candidate dictionaries."""
+    return search_file_candidates(
+        db_path=db_path,
+        query=query,
+        top_k=top_n,
+        corpus_dir=corpus_dir,
+        alias_file=alias_file,
+        query_variants=query_variants,
+        entity_terms=entity_terms,
+        mechanic_terms=mechanic_terms,
+        upgrade_terms=upgrade_terms,
     )
 
 

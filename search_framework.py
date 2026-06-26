@@ -27,6 +27,18 @@ DEFAULT_INDEX_CORPUS = Path("wiki_data_second_cleaned/btd6")
 NUMERIC_TERM_RE = re.compile(r"^[+-]?\d+(?:[.,:/-]\d+)*$")
 BLOCK_SPLIT_RE = re.compile(r"\n{2,}|(?<=[。！？!?])\s+")
 MAX_PARAGRAPH_CHARS = 1200
+NOISY_PAGE_TERMS = (
+    "首页",
+    "分类:",
+    "模板:",
+    "文件:",
+    "特殊:",
+    "更新历史",
+    "任务",
+    "商店",
+    "付费内容",
+    "奖杯商店",
+)
 
 
 def iter_html_files(root: Path) -> Iterable[Path]:
@@ -65,6 +77,21 @@ def split_query_terms(query: str) -> List[str]:
 
 def is_numeric_term(term: str) -> bool:
     return bool(NUMERIC_TERM_RE.fullmatch(term))
+
+
+def dedupe_preserve_order(items: Iterable[str]) -> List[str]:
+    result: List[str] = []
+    seen: Set[str] = set()
+    for item in items:
+        text = normalize_text(str(item or ""))
+        if not text:
+            continue
+        key = text.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        result.append(text)
+    return result
 
 
 def load_aliases(alias_file: Path | None) -> Dict[str, List[str]]:
@@ -633,6 +660,298 @@ def search_documents_with_fallback(
     return merged[:top_k]
 
 
+def collect_identity_terms(
+    query: str,
+    aliases: Dict[str, List[str]],
+    *,
+    query_variants: List[str] | None = None,
+    entity_terms: List[str] | None = None,
+) -> List[str]:
+    terms: List[str] = []
+    terms.extend(entity_terms or [])
+    for variant in [query, *(query_variants or [])]:
+        split_terms = split_query_terms(variant)
+        terms.extend(
+            term
+            for term in split_terms
+            if len(term) >= 2 and not is_numeric_term(term)
+        )
+
+    expanded: List[str] = []
+    for term in terms:
+        expanded.append(term)
+        key = normalize_alias_key(term)
+        expanded.extend(aliases.get(key, []))
+        for alias_key, values in aliases.items():
+            if any(normalize_alias_key(value) == key for value in values):
+                expanded.append(alias_key)
+                expanded.extend(values)
+
+    return dedupe_preserve_order(expanded)
+
+
+def direct_document_candidates(
+    conn: sqlite3.Connection,
+    *,
+    identity_terms: List[str],
+    fetch_k: int,
+) -> List[Dict[str, object]]:
+    if not identity_terms:
+        return []
+
+    conn.row_factory = sqlite3.Row
+    rows = conn.execute(
+        "SELECT path, title, char_len FROM documents ORDER BY char_len ASC"
+    ).fetchall()
+    folded_terms = [
+        normalize_alias_key(term)
+        for term in identity_terms
+        if normalize_text(term)
+    ]
+    candidates: List[Dict[str, object]] = []
+    for row in rows:
+        title = str(row["title"] or "")
+        path = str(row["path"] or "")
+        stem = Path(path).stem
+        folded_title = normalize_alias_key(title)
+        folded_stem = normalize_alias_key(stem)
+
+        best_score = 0
+        reasons: List[str] = []
+        best_term = ""
+        for term in folded_terms:
+            if not term:
+                continue
+            if folded_title == term:
+                score = 1000
+                reason = "exact_title"
+            elif folded_stem == term:
+                score = 960
+                reason = "exact_path_stem"
+            elif folded_title.startswith(term) or folded_stem.startswith(term):
+                score = 620
+                reason = "title_prefix"
+            elif term in folded_title or term in folded_stem:
+                score = 520
+                reason = "title_contains"
+            else:
+                continue
+            if score > best_score:
+                best_score = score
+                reasons = [reason]
+                best_term = term
+            elif score == best_score and reason not in reasons:
+                reasons.append(reason)
+
+        if best_score <= 0:
+            continue
+        candidates.append(
+            {
+                "path": path,
+                "title": title,
+                "char_len": int(row["char_len"]),
+                "score": float(best_score),
+                "bm25_score": 0.0,
+                "title_rank": 0 if best_score >= 960 else 1,
+                "snippet": "",
+                "reasons": reasons,
+                "query_variant": best_term,
+                "channel": "direct_title",
+            }
+        )
+
+    candidates.sort(
+        key=lambda item: (
+            -float(item.get("score", 0.0)),
+            int(item.get("char_len", 10**9)),
+        )
+    )
+    return candidates[:fetch_k]
+
+
+def is_noisy_page(path: str, title: str) -> bool:
+    haystack = f"{path} {title}".lower()
+    return any(term.lower() in haystack for term in NOISY_PAGE_TERMS)
+
+
+def score_candidate(
+    item: Dict[str, object],
+    *,
+    identity_terms: List[str],
+    mechanic_terms: List[str] | None = None,
+    upgrade_terms: List[str] | None = None,
+) -> float:
+    score = float(item.get("score", 0.0) or 0.0)
+    path_text = str(item.get("path", "") or "").lower()
+    title_text = str(item.get("title", "") or "").lower()
+    snippet_text = str(item.get("snippet", "") or "").lower()
+    combined = f"{path_text} {title_text} {snippet_text}"
+    path_stem = normalize_alias_key(Path(path_text).stem)
+    if path_stem and path_stem == normalize_alias_key(title_text):
+        score += 85
+
+    primary_identity = normalize_alias_key(identity_terms[0]) if identity_terms else ""
+    title_matches_primary = bool(primary_identity and title_text == primary_identity)
+    for index, term in enumerate(identity_terms):
+        folded = normalize_alias_key(term)
+        if not folded:
+            continue
+        order_bonus = max(40, 260 - index * 30)
+        if title_text == folded:
+            score += order_bonus
+        elif path_stem == folded:
+            if (
+                index > 0
+                and title_matches_primary
+                and path_stem != normalize_alias_key(title_text)
+            ):
+                score += 20
+            else:
+                score += order_bonus
+        elif folded in title_text:
+            score += max(25, order_bonus // 2)
+        elif folded in path_text:
+            score += max(20, order_bonus // 3)
+        elif folded in snippet_text:
+            score += 25
+
+    for term in mechanic_terms or []:
+        folded = normalize_alias_key(term)
+        if folded and folded in combined:
+            score += 55
+
+    for term in upgrade_terms or []:
+        folded = normalize_alias_key(term)
+        if folded and folded in combined:
+            score += 45
+
+    if is_noisy_page(path_text, title_text):
+        score -= 160
+    return score
+
+
+def confidence_from_score(score: float, reasons: List[str]) -> float:
+    if any(reason in {"exact_title", "exact_path_stem"} for reason in reasons):
+        return 0.96
+    if score >= 650:
+        return 0.88
+    if score >= 300:
+        return 0.72
+    if score >= 140:
+        return 0.58
+    return 0.42
+
+
+def search_file_candidates(
+    db_path: Path,
+    query: str,
+    top_k: int,
+    corpus_dir: Path,
+    alias_file: Path | None,
+    *,
+    query_variants: List[str] | None = None,
+    entity_terms: List[str] | None = None,
+    mechanic_terms: List[str] | None = None,
+    upgrade_terms: List[str] | None = None,
+) -> List[Dict[str, object]]:
+    aliases = load_aliases(alias_file)
+    variants = dedupe_preserve_order([query, *(query_variants or [])])
+    identity_terms = collect_identity_terms(
+        query,
+        aliases,
+        query_variants=variants,
+        entity_terms=entity_terms,
+    )
+    fetch_k = max(top_k * 10, 80)
+
+    conn = open_db(db_path)
+    try:
+        merged_by_path: Dict[str, Dict[str, object]] = {}
+
+        for row in direct_document_candidates(
+            conn,
+            identity_terms=identity_terms,
+            fetch_k=fetch_k,
+        ):
+            merged_by_path[str(row["path"])] = row
+
+        for variant in variants:
+            terms = split_query_terms(variant)
+            if not terms:
+                continue
+            expanded_query = build_expanded_query(variant, aliases)
+            exact_title_fold = normalize_alias_key(variant)
+            title_prefix_like_fold = f"{exact_title_fold}%"
+            try:
+                rows = search_documents_with_fallback(
+                    conn=conn,
+                    query=expanded_query,
+                    terms=terms,
+                    top_k=min(fetch_k, max(top_k * 4, 20)),
+                    exact_title_fold=exact_title_fold,
+                    title_prefix_like_fold=title_prefix_like_fold,
+                )
+            except sqlite3.OperationalError:
+                continue
+
+            for row in rows:
+                item = dict(row)
+                path = str(item.get("path", "") or "")
+                if not path:
+                    continue
+                bm25_score = float(item.get("score", 0.0) or 0.0)
+                lexical_score = max(0.0, 90.0 - bm25_score)
+                reasons = ["fts_or_substring"]
+                if int(item.get("title_rank", 3) or 3) <= 1:
+                    lexical_score += 180
+                    reasons.append("title_rank")
+                item.update(
+                    {
+                        "score": lexical_score,
+                        "bm25_score": bm25_score,
+                        "reasons": reasons,
+                        "query_variant": variant,
+                        "channel": "lexical",
+                    }
+                )
+                existing = merged_by_path.get(path)
+                if existing is None or float(existing.get("score", 0.0)) < lexical_score:
+                    merged_by_path[path] = item
+                elif existing is not None:
+                    existing_reasons = list(existing.get("reasons", []) or [])
+                    for reason in reasons:
+                        if reason not in existing_reasons:
+                            existing_reasons.append(reason)
+                    existing["reasons"] = existing_reasons
+    finally:
+        conn.close()
+
+    candidates: List[Dict[str, object]] = []
+    for item in merged_by_path.values():
+        final_score = score_candidate(
+            item,
+            identity_terms=identity_terms,
+            mechanic_terms=mechanic_terms,
+            upgrade_terms=upgrade_terms,
+        )
+        reasons = [str(reason) for reason in item.get("reasons", []) or []]
+        item["score"] = round(final_score, 3)
+        item["confidence"] = confidence_from_score(final_score, reasons)
+        item["path"] = str((corpus_dir / str(item["path"])).as_posix())
+        item["reasons"] = reasons
+        candidates.append(item)
+
+    candidates.sort(
+        key=lambda item: (
+            -float(item.get("score", 0.0) or 0.0),
+            int(item.get("title_rank", 3) or 3),
+            float(item.get("bm25_score", 0.0) or 0.0),
+            int(item.get("char_len", 10**9) or 10**9),
+        )
+    )
+    return candidates[:top_k]
+
+
 def search_file_paths(
     db_path: Path,
     query: str,
@@ -640,26 +959,14 @@ def search_file_paths(
     corpus_dir: Path,
     alias_file: Path | None,
 ) -> List[str]:
-    aliases = load_aliases(alias_file)
-    terms = split_query_terms(query)
-    expanded_query = build_expanded_query(query, aliases)
-    exact_title_fold = normalize_alias_key(query)
-    title_prefix_like_fold = f"{exact_title_fold}%"
-
-    conn = open_db(db_path)
-    try:
-        rows = search_documents_with_fallback(
-            conn=conn,
-            query=expanded_query,
-            terms=terms,
-            top_k=top_k,
-            exact_title_fold=exact_title_fold,
-            title_prefix_like_fold=title_prefix_like_fold,
-        )
-    finally:
-        conn.close()
-
-    return [str((corpus_dir / row["path"]).as_posix()) for row in rows]
+    candidates = search_file_candidates(
+        db_path=db_path,
+        query=query,
+        top_k=top_k,
+        corpus_dir=corpus_dir,
+        alias_file=alias_file,
+    )
+    return [str(candidate["path"]) for candidate in candidates]
 
 
 def resolve_relative_index_path(file_name: str, corpus_dir: Path) -> str:

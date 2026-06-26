@@ -5,7 +5,8 @@
 
 1. 爬取：从 BTD6 Wiki 抓取原始页面到 `wiki_data`。
 2. 一次清洗（解码并清洗）：将 URL 编码路径解码并进行 HTML 主体清洗，输出到 `wiki_data_cleaned`。
-3. 二次清洗 + 建库：在建库时提取可检索文本，输出二次清洗语料到 `wiki_data_second_cleaned`，并写入 SQLite FTS 索引 `search_index.db`。
+3. 可选 LLM 辅助清洗：读取 `.env` 中的 `KB_LLM_API_KEY`、`KB_LLM_API_BASE_URL`、`KB_LLM_MODEL`，对长页面做分块清洗。
+4. 二次清洗 + 建库：在建库时提取可检索文本，输出二次清洗语料到 `wiki_data_second_cleaned`，并写入 SQLite FTS 索引 `search_index.db`。
 
 默认统一入口为 `kb_interface.py`。
 
@@ -37,7 +38,13 @@ python kb_interface.py ingest \
   [--clean-output wiki_data_cleaned/btd6] \
   [--second-clean-output wiki_data_second_cleaned/btd6] \
   [--db search_index.db] \
-  [--resume]
+  [--resume] \
+  [--overwrite-existing] \
+  [--llm-clean] \
+  [--env-file .env] \
+  [--llm-clean-max-chars 6000] \
+  [--llm-clean-overlap-chars 300] \
+  [--llm-clean-strict]
 ```
 
 参数说明：
@@ -50,6 +57,14 @@ python kb_interface.py ingest \
 - `--second-clean-output`：二次清洗输出目录。
 - `--db`：SQLite 索引文件路径。
 - `--resume`：开启断点续爬模式。
+- `--overwrite-existing`：覆盖已有原始 HTML 文件，用于刷新已抓取过但 wiki 已更新的页面。
+- `--llm-clean`：启用 LLM 辅助清洗。默认关闭，关闭时只使用确定性 HTML 清洗。
+- `--env-file`：读取 `KB_LLM_API_KEY`、`KB_LLM_API_BASE_URL`、`KB_LLM_MODEL` 的 env 文件，默认 `.env`。
+- `--llm-clean-max-chars`：每个 LLM 清洗分块的最大输入字符数。默认读取 `KB_LLM_MAX_CHUNK_CHARS`，否则为 `6000`。
+- `--llm-clean-overlap-chars`：分块重叠字符数。默认读取 `KB_LLM_CHUNK_OVERLAP_CHARS`，否则为 `300`。
+- `--llm-clean-strict`：任一页面 LLM 清洗失败时终止任务。默认失败页面回退为确定性清洗结果。
+
+知识库 LLM 清洗只读取 `KB_LLM_*` 配置，不读取或回退到机器人聊天用的 `LLM_*` 配置。
 
 返回：JSON，包含 `raw_output`、`clean_output`、`second_clean_output`、`db_path`、`crawled_pages`、`failed_pages`。
 
@@ -123,7 +138,12 @@ python kb_interface.py extract \
 ```bash
 python decode_and_clean_html.py \
   [--input wiki_data/btd6] \
-  [--output wiki_data_cleaned/btd6]
+  [--output wiki_data_cleaned/btd6] \
+  [--llm-clean] \
+  [--env-file .env] \
+  [--llm-clean-max-chars 6000] \
+  [--llm-clean-overlap-chars 300] \
+  [--llm-clean-strict]
 ```
 
 行为特点：
@@ -131,6 +151,7 @@ python decode_and_clean_html.py \
 - 对 URL 编码文件名进行解码。
 - 冲突文件名不再输出 `__dup`，重复解码名会跳过。
 - 输出标准化 HTML 内容。
+- 开启 `--llm-clean` 后，会先执行确定性 HTML 清洗，再按分块调用 OpenAI-compatible `/chat/completions` 清理噪音。每个分块独立请求，不保留跨分块历史，避免长页面上下文失控。
 
 ---
 
@@ -167,8 +188,11 @@ python crawler.py \
   [--max-pages 50] \
   [--delay 0.5] \
   [--enable-llm] \
-  [--resume]
+  [--resume] \
+  [--overwrite-existing]
 ```
+
+`--overwrite-existing` 用于刷新已存在 HTML 文件。爬虫元数据会记录每个 URL 的 `sha256`、`latest_seen_sha256`、`changed`、`fetched_at` 和写入状态，便于判断页面是否发生变化。
 
 ---
 

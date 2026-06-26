@@ -1,15 +1,30 @@
 import os
 import time
-import requests
 from urllib.parse import urljoin, urlparse
 from bs4 import BeautifulSoup
 import argparse
 import json
 from pathlib import Path
 from collections import deque
+import hashlib
+from datetime import datetime, timezone
+
+
+def utc_now_iso():
+    return datetime.now(timezone.utc).isoformat()
+
 
 class WikiSpider:
-    def __init__(self, base_url, output_dir="wiki_data", max_pages=50, delay=0.5, enable_llm=False, resume=False):
+    def __init__(
+        self,
+        base_url,
+        output_dir="wiki_data",
+        max_pages=50,
+        delay=0.5,
+        enable_llm=False,
+        resume=False,
+        overwrite_existing=False,
+    ):
         self.base_url = base_url
         self.allowed_prefix = "https://wiki.biligame.com/btd6/"
         self.output_dir = output_dir
@@ -17,11 +32,17 @@ class WikiSpider:
         self.delay = delay
         self.enable_llm = enable_llm
         self.resume = resume
+        self.overwrite_existing = overwrite_existing
         
         # 创建输出目录
         Path(self.output_dir).mkdir(parents=True, exist_ok=True)
         
         # 初始化会话
+        try:
+            import requests
+        except ImportError as exc:
+            raise RuntimeError("缺少 requests 依赖，请先安装 requirements.txt") from exc
+
         self.session = requests.Session()
         self.session.headers.update({
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
@@ -32,6 +53,7 @@ class WikiSpider:
         self.failed_urls = set()
         self.to_visit = deque([base_url])
         self.saved_files = set()  # 记录已保存的文件
+        self.page_records = {}
         
         # 加载已保存的页面信息
         self.load_existing_data()
@@ -58,6 +80,9 @@ class WikiSpider:
                 if 'failed_urls' in metadata:
                     self.failed_urls = set(metadata['failed_urls'])
                     print(f"已加载 {len(self.failed_urls)} 个失败的页面")
+
+                if isinstance(metadata.get('pages'), dict):
+                    self.page_records = metadata['pages']
                 
             except Exception as e:
                 print(f"加载metadata.json失败: {e}")
@@ -137,17 +162,51 @@ class WikiSpider:
                 filename += '.html'
             
             file_path = os.path.join(file_dir, filename)
-            
+            file_path_obj = Path(file_path)
+            relative_path = file_path_obj.relative_to(Path(self.output_dir)).as_posix()
+            content_hash = hashlib.sha256(html_content.encode('utf-8')).hexdigest()
+            existing_hash = ""
+            changed = True
+
+            if file_path_obj.exists():
+                existing_bytes = file_path_obj.read_bytes()
+                existing_hash = hashlib.sha256(existing_bytes).hexdigest()
+                changed = existing_hash != content_hash
+            existed_before = file_path_obj.exists()
+
             # 检查文件是否已存在
-            if os.path.exists(file_path):
-                print(f"⊘ 已存在: {file_path}")
+            if file_path_obj.exists() and not self.overwrite_existing:
+                status = "unchanged" if not changed else "changed_not_written"
+                self.page_records[url] = {
+                    "url": url,
+                    "path": relative_path,
+                    "sha256": existing_hash,
+                    "latest_seen_sha256": content_hash,
+                    "changed": changed,
+                    "status": status,
+                    "fetched_at": utc_now_iso(),
+                    "overwritten": False,
+                }
+                print(f"⊘ 已存在: {file_path} ({status})")
                 return True  # 返回True但不覆盖
             
             # 保存内容
             with open(file_path, 'w', encoding='utf-8') as f:
                 f.write(html_content)
+
+            self.page_records[url] = {
+                "url": url,
+                "path": relative_path,
+                "sha256": content_hash,
+                "previous_sha256": existing_hash,
+                "changed": changed,
+                "status": "written" if changed else "unchanged_rewritten",
+                "fetched_at": utc_now_iso(),
+                "overwritten": existed_before,
+            }
             
-            print(f"✓ 保存: {file_path}")
+            action = "更新" if existing_hash and changed else "保存"
+            print(f"✓ {action}: {file_path}")
             return True
         
         except Exception as e:
@@ -178,7 +237,10 @@ class WikiSpider:
             'failed_count': len(self.failed_urls),
             'total_attempted': len(self.visited_urls) + len(self.failed_urls),
             'visited_urls': list(self.visited_urls),
-            'failed_urls': list(self.failed_urls)
+            'failed_urls': list(self.failed_urls),
+            'updated_at': utc_now_iso(),
+            'overwrite_existing': self.overwrite_existing,
+            'pages': self.page_records,
         }
         
         metadata_file = os.path.join(self.output_dir, 'metadata.json')
@@ -194,6 +256,7 @@ class WikiSpider:
         print(f"最大页面数: {self.max_pages}")
         print(f"请求延迟: {self.delay}秒")
         print(f"启用LLM: {self.enable_llm}")
+        print(f"覆盖已有页面: {self.overwrite_existing}")
         if self.resume:
             print(f"运行模式: Resume (跳过已访问的页面)")
         else:
@@ -258,6 +321,8 @@ def main():
                         help='启用LLM相关功能')
     parser.add_argument('--resume', action='store_true',
                         help='Resume模式：跳过已访问的页面，只爬取新页面。默认为Expand模式：继续发现新链接')
+    parser.add_argument('--overwrite-existing', action='store_true',
+                        help='覆盖已存在的HTML文件，用于刷新已有wiki页面内容')
     
     args = parser.parse_args()
     
@@ -267,7 +332,8 @@ def main():
         max_pages=args.max_pages,
         delay=args.delay,
         enable_llm=args.enable_llm,
-        resume=args.resume
+        resume=args.resume,
+        overwrite_existing=args.overwrite_existing,
     )
     
     spider.run()

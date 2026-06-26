@@ -24,6 +24,12 @@ def interface_ingest(
     second_clean_output: Path,
     db_path: Path,
     resume: bool,
+    overwrite_existing: bool = False,
+    llm_clean: bool = False,
+    env_file: Path | None = None,
+    llm_clean_max_chars: int | None = None,
+    llm_clean_overlap_chars: int | None = None,
+    llm_clean_strict: bool = False,
 ) -> dict:
     """Interface 1: crawl -> clean -> build index in one shot."""
     from crawler import WikiSpider
@@ -36,6 +42,7 @@ def interface_ingest(
         max_pages=max_pages,
         delay=delay,
         resume=resume,
+        overwrite_existing=overwrite_existing,
     )
     spider.run()
 
@@ -46,7 +53,15 @@ def interface_ingest(
     if clean_output.exists():
         shutil.rmtree(clean_output)
 
-    transform_dataset(raw_btd6_dir, clean_output)
+    transform_dataset(
+        raw_btd6_dir,
+        clean_output,
+        llm_clean=llm_clean,
+        env_file=env_file,
+        llm_clean_max_chars=llm_clean_max_chars,
+        llm_clean_overlap_chars=llm_clean_overlap_chars,
+        llm_clean_strict=llm_clean_strict,
+    )
     build_index(corpus_dir=clean_output, db_path=db_path, second_clean_output=second_clean_output)
 
     return {
@@ -57,6 +72,8 @@ def interface_ingest(
         "db_path": str(db_path.as_posix()),
         "crawled_pages": len(spider.visited_urls),
         "failed_pages": len(spider.failed_urls),
+        "overwrite_existing": overwrite_existing,
+        "llm_clean": llm_clean,
     }
 
 
@@ -333,6 +350,38 @@ def parse_args() -> argparse.Namespace:
     )
     p_ingest.add_argument("--db", default=str(DEFAULT_DB), help="SQLite index path")
     p_ingest.add_argument("--resume", action="store_true", help="Resume mode for crawler")
+    p_ingest.add_argument(
+        "--overwrite-existing",
+        action="store_true",
+        help="Overwrite existing crawled HTML files to refresh changed wiki pages.",
+    )
+    p_ingest.add_argument(
+        "--llm-clean",
+        action="store_true",
+        help="Enable LLM-assisted cleaning after deterministic HTML cleanup.",
+    )
+    p_ingest.add_argument(
+        "--env-file",
+        default=".env",
+        help="Env file for KB_LLM_API_KEY, KB_LLM_API_BASE_URL and KB_LLM_MODEL (default: .env).",
+    )
+    p_ingest.add_argument(
+        "--llm-clean-max-chars",
+        type=int,
+        default=None,
+        help="Maximum input characters per LLM cleaning chunk.",
+    )
+    p_ingest.add_argument(
+        "--llm-clean-overlap-chars",
+        type=int,
+        default=None,
+        help="Overlap characters between LLM cleaning chunks.",
+    )
+    p_ingest.add_argument(
+        "--llm-clean-strict",
+        action="store_true",
+        help="Fail the whole ingest if one LLM chunk/page fails.",
+    )
 
     p_search = sub.add_parser("search", help="Interface 2: query + top_n -> file paths")
     p_search.add_argument("--query", required=True, help="Search query")
@@ -392,6 +441,12 @@ def main() -> None:
             second_clean_output=Path(args.second_clean_output),
             db_path=Path(args.db),
             resume=args.resume,
+            overwrite_existing=args.overwrite_existing,
+            llm_clean=args.llm_clean,
+            env_file=Path(args.env_file) if args.env_file else None,
+            llm_clean_max_chars=args.llm_clean_max_chars,
+            llm_clean_overlap_chars=args.llm_clean_overlap_chars,
+            llm_clean_strict=args.llm_clean_strict,
         )
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return

@@ -1,6 +1,5 @@
 import re
 from html import escape
-from bs4 import BeautifulSoup
 
 
 def normalize_text(text: str) -> str:
@@ -9,6 +8,8 @@ def normalize_text(text: str) -> str:
 
 def extract_index_fields(raw_html: str) -> tuple[str, str]:
     """Second-pass cleaning for index build: return (title, cleaned_text)."""
+    from bs4 import BeautifulSoup
+
     soup = BeautifulSoup(raw_html, "html.parser")
 
     for tag in soup(["script", "style", "noscript", "svg", "canvas", "iframe"]):

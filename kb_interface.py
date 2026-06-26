@@ -4,13 +4,9 @@ import os
 import re
 import shutil
 from pathlib import Path
-from typing import List
+from typing import Any, Dict, List
 
-from bs4 import BeautifulSoup
-
-from decode_and_clean_html import transform_dataset
-from search_framework import build_index, build_index_from_second_clean, search_file_paths
-from crawler import WikiSpider
+from search_framework import extract_paragraphs_for_file, search_file_paths
 
 
 DEFAULT_CLEAN_CORPUS = Path("wiki_data_cleaned/btd6")
@@ -30,6 +26,10 @@ def interface_ingest(
     resume: bool,
 ) -> dict:
     """Interface 1: crawl -> clean -> build index in one shot."""
+    from crawler import WikiSpider
+    from decode_and_clean_html import transform_dataset
+    from search_framework import build_index
+
     spider = WikiSpider(
         base_url=url,
         output_dir=str(raw_output),
@@ -152,6 +152,8 @@ def resolve_input_file(file_name: str, corpus_dir: Path) -> Path:
 
 
 def extract_text_blocks(raw_html: str) -> List[str]:
+    from bs4 import BeautifulSoup
+
     soup = BeautifulSoup(raw_html, "html.parser")
     for tag in soup(["script", "style", "noscript", "svg", "canvas", "iframe"]):
         tag.decompose()
@@ -263,6 +265,32 @@ def interface_extract(
     }
 
 
+def interface_extract_paragraphs(
+    file_name: str,
+    keywords_query: str,
+    db_path: Path,
+    corpus_dir: Path,
+    alias_file: Path | None,
+    max_chars: int,
+    top_k: int = 8,
+) -> Dict[str, Any]:
+    if max_chars <= 0:
+        raise ValueError("max_chars must be positive")
+    if not normalize_text(keywords_query):
+        raise ValueError("No valid keywords provided")
+
+    resolved_file = resolve_input_file(file_name, corpus_dir)
+    return extract_paragraphs_for_file(
+        db_path=db_path,
+        file_name=str(resolved_file),
+        query=keywords_query,
+        corpus_dir=corpus_dir,
+        alias_file=alias_file,
+        max_chars=max_chars,
+        top_k=top_k,
+    )
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Unified KB interfaces for crawling, indexing, and search")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -311,6 +339,18 @@ def parse_args() -> argparse.Namespace:
     p_extract.add_argument("--corpus", default=str(DEFAULT_INDEX_CORPUS), help="Corpus root for file resolving")
     p_extract.add_argument("--max-chars", type=int, default=DEFAULT_EXTRACT_MAX_CHARS, help="Max output chars")
 
+    p_extract_paragraphs = sub.add_parser(
+        "extract-paragraphs",
+        help="Extract related indexed paragraphs from a file by keywords",
+    )
+    p_extract_paragraphs.add_argument("--file", required=True, help="File path or file name")
+    p_extract_paragraphs.add_argument("--keywords", required=True, help="Keywords, supports multi-keyword separators")
+    p_extract_paragraphs.add_argument("--db", default=str(DEFAULT_DB), help="SQLite index path")
+    p_extract_paragraphs.add_argument("--corpus", default=str(DEFAULT_INDEX_CORPUS), help="Corpus root for file resolving")
+    p_extract_paragraphs.add_argument("--alias-file", default="aliases.json", help="Alias JSON file path")
+    p_extract_paragraphs.add_argument("--max-chars", type=int, default=DEFAULT_EXTRACT_MAX_CHARS, help="Max output chars")
+    p_extract_paragraphs.add_argument("--top-k", type=int, default=8, help="Top paragraph count before max-char clipping")
+
     return parser.parse_args()
 
 
@@ -344,6 +384,8 @@ def main() -> None:
         return
 
     if args.command == "build":
+        from search_framework import build_index
+
         build_index(
             corpus_dir=Path(args.corpus),
             db_path=Path(args.db),
@@ -352,6 +394,8 @@ def main() -> None:
         return
 
     if args.command == "build-second":
+        from search_framework import build_index_from_second_clean
+
         build_index_from_second_clean(
             corpus_dir=Path(args.corpus),
             db_path=Path(args.db),
@@ -364,6 +408,20 @@ def main() -> None:
             keywords_query=args.keywords,
             corpus_dir=Path(args.corpus),
             max_chars=args.max_chars,
+        )
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return
+
+    if args.command == "extract-paragraphs":
+        alias_file = Path(args.alias_file) if args.alias_file else None
+        result = interface_extract_paragraphs(
+            file_name=args.file,
+            keywords_query=args.keywords,
+            db_path=Path(args.db),
+            corpus_dir=Path(args.corpus),
+            alias_file=alias_file,
+            max_chars=args.max_chars,
+            top_k=args.top_k,
         )
         print(json.dumps(result, ensure_ascii=False, indent=2))
 

@@ -1,293 +1,171 @@
-# btd6_knowledge_base
+# BTD6 Markdown 知识库
 
-BTD6 Wiki 本地知识库工具链，提供从页面爬取、清洗、建库到检索的完整流程。
+该目录把 BTD6 Wiki 转换为可直接阅读、可直接检索、可增量更新的一组 Markdown 文档。运行时不依赖 SQLite、FTS 或向量数据库；当前约 600 篇正文的规模适合直接扫描文件夹。
 
-项目核心能力：
+## 架构
 
-- 爬取 BTD6 Wiki 页面并保存原始 HTML
-- 一次清洗：解码 URL 路径、合并编码/中文重名副本，并过滤非正文 Wiki 命名空间页面
-- 可选 LLM 辅助清洗：读取 `.env` 中的 `KB_LLM_API_KEY`、`KB_LLM_API_BASE_URL`、`KB_LLM_MODEL`，按分块清洗长页面
-- 二次清洗：建库时提取可检索文本并输出标准化语料
-- SQLite FTS5 全文检索（支持中文关键词组合、别名扩展、大小写不敏感）
-- 文件内文本块提取（按文件名 + 多关键词，按关键词顺序拼接，字符数可控）
+| 阶段 | 输入 | 输出 | 责任边界 |
+| --- | --- | --- | --- |
+| 抓取 | Wiki URL | `wiki_data/btd6/**/*.html` | URL 规范化、源码哈希、抓取元数据 |
+| DOM 预处理 | 原始 HTML | 结构化 Markdown 草稿 | 选择正文、保留标题/表格/列表、解析链接目标 |
+| LLM 清洗 | 带保护 token 的 Markdown | 可读 Markdown 正文 | 只去噪和调整段落，不负责解析链接 |
+| 版本化写入 | 清洗结果 + manifest | `knowledge_docs/**/*.md` | 原子写入、版本递增、旧版归档、链接报告 |
+| 运行时检索 | 用户查询 | Markdown 文件和章节 | 直接扫描标题、路径、标题层级和正文 |
 
-## 1. 目录结构
+核心文件：
 
-- `crawler.py`：爬虫
-- `decode_and_clean_html.py`：一次清洗（原 `clean_wiki_html.py` 已改名）
-- `clean_index_text.py`：二次清洗逻辑
-- `search_framework.py`：建库与检索底层实现
-- `kb_interface.py`：统一 CLI 入口（推荐使用）
-- `aliases.json`：别名配置
-- `API.md`：接口文档
+- `crawler.py`：抓取页面。统一编码/中文 URL、`oldid` URL 和 fragment，并在抓取前过滤特殊命名空间。
+- `wiki_to_markdown.py`：HTML 到版本化 Markdown 的转换器。
+- `llm_cleaner.py`：OpenAI-compatible LLM 客户端和输出完整性校验。
+- `markdown_store.py`：无数据库文件搜索与按章节提取。
+- `kb_interface.py`：统一 Python/CLI 接口。
+- `aliases.json`：中英文名、俗称和别名。
+- `API.md`：详细接口约定。
 
-数据目录：
+## 文档目录
 
-- `wiki_data/btd6`：原始爬取数据
-- `wiki_data_cleaned/btd6`：一次清洗输出
-- `wiki_data_second_cleaned/btd6`：二次清洗输出（索引语料）
-- `search_index.db`：SQLite 索引
-
-当前清洗口径：
-
-- 保留游戏正文页面、回合列表、更新历史和常规资料页。
-- 跳过 `特殊:`、`模板:`、`模块:`、`分类:`、`文件:`、`MediaWiki:`、`Widget:`、`气球塔防6:` 等非正文命名空间页面。
-- 跳过 `index.php.html` 这类登录/差异页面。
-- URL 编码路径和中文路径解码后重名时，只保留一个可读路径副本。
-- 建库阶段会再次应用同样的路径过滤，防止旧清洗目录或手工文件把噪声重新写入索引。
-
-## 2. 环境要求
-
-- Python 3.10+
-- 推荐使用虚拟环境
-
-安装依赖（按当前代码最小依赖）：
-
-```bash
-pip install requests beautifulsoup4
+```text
+knowledge_docs/
+├── README.md              # 自动生成的全局文档目录
+├── manifest.json          # 每篇文档的版本、源码和内容哈希
+├── link_report.json       # 未解析的本地文档引用
+├── 忍者猴.md
+├── 回合列表.md
+├── 回合列表/
+│   └── 默认.md
+└── .history/
+    └── 忍者猴/
+        └── v0001.md
 ```
 
-## 3. 快速开始
+每篇文档包含：
 
-### 3.1 一条命令从爬取到可检索
+- YAML front matter：标题、源 URL、源文件、源码 SHA-256、文档版本、转换器版本、转换时间和 LLM 状态。
+- 原始 Wiki 标题层级。
+- 自动生成的页内目录。
+- Markdown 表格、列表、代码块、图片说明和内联文档链接。
+- 去重后的“相关文档”列表。
 
-```bash
-python kb_interface.py ingest \
-  --url "https://wiki.biligame.com/btd6/%E9%A6%96%E9%A1%B5" \
-  --max-pages 500 \
-  --delay 0.2
-```
+## 快速开始
 
-刷新已存在页面时加 `--overwrite-existing`，否则爬虫会保持旧行为：已存在的 HTML 文件不覆盖。
+在本目录执行以下命令。
 
-```bash
-python kb_interface.py ingest \
-  --url "https://wiki.biligame.com/btd6/%E9%A6%96%E9%A1%B5" \
-  --max-pages 500 \
-  --delay 0.2 \
-  --overwrite-existing
-```
-
-如需启用 LLM 辅助清洗：
+从已有原始 HTML 增量更新正式文档库，并启用 LLM 清洗：
 
 ```bash
-python kb_interface.py ingest \
-  --url "https://wiki.biligame.com/btd6/%E9%A6%96%E9%A1%B5" \
-  --max-pages 500 \
-  --overwrite-existing \
+python3 kb_interface.py convert \
+  --input wiki_data/btd6 \
+  --output knowledge_docs \
   --llm-clean \
   --env-file ../../../.env \
-  --llm-clean-max-chars 6000
-```
-
-LLM 清洗会先执行确定性 HTML 清洗，再将清洗后的文本按块发送给 OpenAI-compatible `/chat/completions` 接口。每个分块独立请求，不保留跨分块会话历史，避免长页面撑爆上下文。模型输出被截断时会提示调小 `--llm-clean-max-chars` 或提高 `KB_LLM_MAX_OUTPUT_TOKENS`。
-
-### 3.2 已有一次清洗数据时，重建数据库
-
-```bash
-python kb_interface.py build \
-  --corpus wiki_data_cleaned/btd6 \
-  --second-clean-output wiki_data_second_cleaned/btd6 \
-  --db search_index.db
-```
-
-如需从现有原始 HTML 重新清洗并建库：
-
-```bash
-rm -rf wiki_data_cleaned/btd6 wiki_data_second_cleaned/btd6 search_index.db search_index.db-shm search_index.db-wal
-python decode_and_clean_html.py \
-  --input wiki_data/btd6 \
-  --output wiki_data_cleaned/btd6
-python kb_interface.py build \
-  --corpus wiki_data_cleaned/btd6 \
-  --second-clean-output wiki_data_second_cleaned/btd6 \
-  --db search_index.db
-```
-
-### 3.3 现有文件全量 LLM 清洗与建库
-
-适用于已经有 `wiki_data/btd6` 原始 HTML，只想重新做全量 LLM 清洗、二次清洗和建库，不重新爬站。以下命令假设从仓库根目录进入知识库目录后执行：
-
-```bash
-cd plugins/btd6bot_plugin/btd6_knowledge_base
-```
-
-当前仓库数据规模的 token 估算（2026-06-26，按 `KB_LLM_MAX_CHUNK_CHARS=6000`、`KB_LLM_CHUNK_OVERLAP_CHARS=300`）：
-
-- 原始 HTML：`3660` 个文件。
-- 路径过滤和去重后实际进入 LLM 清洗：`587` 个 HTML。
-- LLM 请求数：约 `839` 次 `/chat/completions`。
-- LLM 正文分块字符数：约 `193.5` 万字符；含系统提示和每块元信息约 `214.3` 万字符。
-- input tokens 估算：约 `129` 万到 `163` 万。该区间用 `o200k_base` / `cl100k_base` 做代理估算；DeepSeek 等 OpenAI-compatible 服务的精确 tokenizer 可能略有差异。
-- 建议总预算：按 `220` 万到 `340` 万 tokens 预留，覆盖模型输出、tokenizer 差异和少量重试。
-
-严格全量 LLM 清洗命令如下。该流程会删除已有生成物 `wiki_data_cleaned/btd6`、`wiki_data_second_cleaned/btd6` 和 `search_index.db*`，但不会删除原始 `wiki_data/btd6`。
-
-```bash
-rm -rf \
-  wiki_data_cleaned/btd6 \
-  wiki_data_second_cleaned/btd6 \
-  search_index.db \
-  search_index.db-shm \
-  search_index.db-wal
-```
-
-```bash
-python decode_and_clean_html.py \
-  --input wiki_data/btd6 \
-  --output wiki_data_cleaned/btd6 \
-  --llm-clean \
-  --env-file ../../../.env \
-  --llm-clean-max-chars 6000 \
-  --llm-clean-overlap-chars 300 \
-  --llm-clean-strict \
   --workers 4
 ```
 
-`--llm-clean-strict` 会在任一页面或分块 LLM 清洗失败时中断，适合需要确认“全量都经过 LLM”的场景。如果去掉该参数，失败页面会回退为确定性清洗结果；此时需要检查最终输出中的 `llm_failed_html=0` 后再建库。
+相同源码哈希、相同转换器版本和相同清洗配置的文档会被跳过。连续运行该命令不会重复请求 LLM。上次 LLM 失败并回退的页面会在下次运行时自动重试。
 
-如果中途停止后需要继续跑，可保留已有输出并追加 `--resume-output`，脚本会跳过已经写出的目标文件：
+只验证确定性转换，不调用 LLM：
 
 ```bash
-python decode_and_clean_html.py \
+python3 kb_interface.py convert \
   --input wiki_data/btd6 \
-  --output wiki_data_cleaned/btd6 \
-  --llm-clean \
-  --env-file ../../../.env \
-  --llm-clean-max-chars 6000 \
-  --llm-clean-overlap-chars 300 \
-  --llm-clean-strict \
-  --workers 4 \
-  --resume-output
+  --output /tmp/btd6-knowledge-preview \
+  --workers 4
 ```
 
-清洗成功后重建二次清洗语料和 SQLite 索引：
+直接搜索 Markdown 文件夹：
 
 ```bash
-python kb_interface.py build \
-  --corpus wiki_data_cleaned/btd6 \
-  --second-clean-output wiki_data_second_cleaned/btd6 \
-  --db search_index.db
+python3 kb_interface.py search \
+  --query "忍者猴 下路" \
+  --top-n 5 \
+  --corpus knowledge_docs
 ```
 
-建库后可用查询做快速验收：
+按标题层级提取相关章节：
 
 ```bash
-python kb_interface.py search \
-  --query "太阳神 献祭" \
-  --top-n 10 \
-  --db search_index.db \
-  --corpus wiki_data_second_cleaned/btd6 \
-  --alias-file aliases.json
-```
-
-### 3.4 查询
-
-```bash
-python kb_interface.py search \
-  --query "太阳神 献祭" \
-  --top-n 10
-```
-
-默认返回的是 `wiki_data_second_cleaned/btd6` 下的文件路径。
-
-### 3.5 按文件提取相关文本块
-
-```bash
-python kb_interface.py extract \
-  --file "MOAB消除器.html" \
-  --keywords "消除器 大炮" \
+python3 kb_interface.py extract \
+  --file "忍者猴.md" \
+  --keywords "路线3 DDT" \
+  --corpus knowledge_docs \
   --max-chars 8000
 ```
 
-返回 JSON，包含：目标文件、关键词列表、拼接后的文本和字符计数。
+## Wiki 更新
 
-## 4. 常用命令
-
-### 4.1 仅爬虫
+抓取并转换可以用一条命令完成：
 
 ```bash
-python crawler.py \
+python3 kb_interface.py ingest \
   --url "https://wiki.biligame.com/btd6/%E9%A6%96%E9%A1%B5" \
-  --output wiki_data \
-  --max-pages 50 \
-  --delay 0.5 \
-  --overwrite-existing
-```
-
-### 4.2 仅一次清洗
-
-```bash
-python decode_and_clean_html.py \
-  --input wiki_data/btd6 \
-  --output wiki_data_cleaned/btd6 \
+  --max-pages 1000 \
+  --delay 0.2 \
+  --raw-output wiki_data \
+  --markdown-output knowledge_docs \
+  --overwrite-existing \
   --llm-clean \
-  --env-file ../../../.env
+  --env-file ../../../.env \
+  --workers 4
 ```
 
-LLM 清洗相关环境变量：
+更新流程不会删除正式文档：
 
-- `KB_LLM_API_KEY`：必填，模型 API Key。
-- `KB_LLM_API_BASE_URL`：OpenAI-compatible API 根地址，默认 `https://api.openai.com/v1`。
-- `KB_LLM_MODEL`：清洗模型，默认 `gpt-4o-mini`。
-- `KB_LLM_MAX_CHUNK_CHARS`：每个清洗分块最大输入字符数，默认 `6000`。
-- `KB_LLM_CHUNK_OVERLAP_CHARS`：分块重叠字符数，默认 `300`。
-- `KB_LLM_REQUEST_TIMEOUT`：单次请求超时秒数，默认 `60`。
-- `KB_LLM_MAX_RETRIES`：失败重试次数，默认 `3`。
-- `KB_LLM_RETRY_DELAY`：重试基础等待秒数，默认 `0.8`。
-- `KB_LLM_TEMPERATURE`：清洗请求温度，默认 `0.0`。
-- `KB_LLM_MAX_OUTPUT_TOKENS`：可选，限制模型输出 token；不设置时不传该参数。
+1. 爬虫覆盖变化的原始 HTML，并在 `wiki_data/metadata.json` 记录最新源码哈希和历史哈希。
+2. 转换器比较 `manifest.json` 中的源码哈希，只转换变化页或上次 LLM 失败页。
+3. 覆盖文档前，将当前版本复制到 `.history/<文档路径>/vNNNN.md`。
+4. 新文档的 `document_version` 加一，并原子替换目标文件。
+5. 重建全局目录与 `link_report.json`。
 
-知识库清洗不会读取或回退到机器人聊天用的 `LLM_API_KEY`、`LLM_API_BASE_URL`、`LLM_MODEL`、`LLM_REQUEST_TIMEOUT`，两套配置互相独立。
+`--force` 会强制重建全部页面并产生新版本，通常只在转换器行为需要重新验证时使用。
 
-### 4.3 底层建库与检索
+## 链接保护
+
+链接转换不交给模型猜测。转换器先在完整 DOM 中读取每个 `<a href>`，将 Wiki URL 规范化并计算相对 `.md` 路径，然后用 `@@KBREF_NNNNNN@@` 代替完整链接。标题、表格、代码块和媒体引用也使用各自的保护 token。
+
+LLM 能看到 token 对应的标题或目标文档说明，但只能返回 token。输出必须同时满足：
+
+- 所有保护 token 的名称和数量完全一致。
+- 所有数值、百分比、版本号、升级码和大写缩写完全一致。
+- 正文长度没有异常缩短。
+- 没有代码围栏包装整个响应。
+
+校验通过后程序才恢复 Markdown 标题和链接。语义校验失败会定向重试；连续失败时，非严格模式回退为确定性 Markdown，并在 manifest 写入 `llm_cleaned=false` 和错误原因。`--llm-clean-strict` 用于小批量验收，不建议直接用于首次全量更新。
+
+## 版本字段
+
+`manifest.json` 中每篇文档记录：
+
+- `source_sha256`：原始 HTML 内容哈希。
+- `content_sha256`：最终 Markdown 内容哈希。
+- `document_version`：该文档的单调递增版本。
+- `generator_version`：转换规则版本。
+- `cleaning_profile`：是否启用 LLM 以及模型名。
+- `history`：历史版本哈希和归档路径。
+- `internal_references`：该文档引用的其他本地文档。
+- `llm_cleaned` / `llm_error`：模型清洗结果。
+
+源码从本次抓取集合消失时，manifest 将其标记为 `source_missing`，不会自动删除现有文档，避免抓取异常造成资料丢失。
+
+## 环境变量
+
+知识库只读取 `KB_LLM_*`，不会回退到聊天模型的 `LLM_*`：
+
+- `KB_LLM_API_KEY`：必填。
+- `KB_LLM_API_BASE_URL`：OpenAI-compatible API 根地址。
+- `KB_LLM_MODEL`：清洗模型。
+- `KB_LLM_MAX_CHUNK_CHARS`：单块最大字符数，默认 `6000`。
+- `KB_LLM_REQUEST_TIMEOUT`：单请求超时，默认 `60` 秒。
+- `KB_LLM_MAX_RETRIES`：HTTP 和语义校验重试基数，默认 `3`。
+- `KB_LLM_RETRY_DELAY`：HTTP 重试等待基数。
+- `KB_LLM_TEMPERATURE`：默认 `0.0`。
+- `KB_LLM_MAX_OUTPUT_TOKENS`：可选；留空时不传 `max_tokens`。
+
+## 验证
 
 ```bash
-python search_framework.py build \
-  --corpus wiki_data_cleaned/btd6 \
-  --second-clean-output wiki_data_second_cleaned/btd6 \
-  --db search_index.db
-
-python search_framework.py search \
-  --query "回合 列表" \
-  --top-k 10 \
-  --db search_index.db \
-  --corpus wiki_data_second_cleaned/btd6
+python3 ../tests/test_markdown_knowledge_base.py -v
+python3 ../tests/evaluate_knowledge_search.py
+python3 ../tests/evaluate_knowledge_grounding.py
 ```
 
-## 5. 检索特性
-
-- 多关键词组合查询：组间 AND，组内 OR
-- 数字关键词降权：数字词默认作为弱约束，优先保证文本关键词召回
-- 中文连写兼容：例如 `回合 列表` 可召回 `回合列表`
-- 前缀兜底：例如 `太阳神` 可召回 `太阳神庙`
-- 英文大小写不敏感：例如 `MOAB` 与 `moab` 结果一致
-- FTS 漏召回兜底：对中英混合词可降级到子串匹配补召回
-
-## 6. 文件内提取特性
-
-- 输入：文件名/路径 + 多关键词
-- 多关键词按顺序处理并拼接结果
-- 自动去重关键词
-- 输出总字符数不超过 `--max-chars`（默认 8000）
-
-## 7. 别名配置
-
-`aliases.json` 格式示例：
-
-```json
-{
-  "etienne": ["艾蒂安", "埃蒂安"],
-  "回旋镖猴": ["boomerang", "boomerang monkey"]
-}
-```
-
-## 8. 结果与排错
-
-1. 查询为空时先确认数据库是最新构建。
-2. 若改动了清洗逻辑，建议重新执行 build。
-3. 检查查询命令中的 `--corpus` 是否与目标语料目录一致。
-
-## 9. 更多说明
-
-详细参数和接口说明见 `API.md`。
+上线前至少确认：转换结果 `failed=0`、最终重跑结果 `llm_failed=0`、`link_report.json` 中只剩已确认的源站缺页，以及搜索评测首位命中率没有回退。

@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-07-28T12:22:13+00:00",
+  "active_documents": 587,
+  "unresolved_count": 4,
+  "unresolved": [
+    {
+      "source": "BOSS活动.md",
+      "target": "BOSS活动/攻略.md"
+    },
+    {
+      "source": "Boss活动.md",
+      "target": "BOSS活动/攻略.md"
+    },
+    {
+      "source": "竞速.md",
+      "target": "竞速/攻略.md"
+    },
+    {
+      "source": "神器.md",
+      "target": "迫击炮.md"
+    }
+  ]
+}

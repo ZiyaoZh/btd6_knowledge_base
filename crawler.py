@@ -1,6 +1,6 @@
 import os
 import time
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qs, quote, unquote, urljoin, urlparse, urlunparse
 from bs4 import BeautifulSoup
 import argparse
 import json
@@ -14,6 +14,18 @@ def utc_now_iso():
     return datetime.now(timezone.utc).isoformat()
 
 
+NOISY_NAMESPACES = (
+    "特殊:",
+    "模板:",
+    "模块:",
+    "分类:",
+    "文件:",
+    "MediaWiki:",
+    "Widget:",
+    "气球塔防6:",
+)
+
+
 class WikiSpider:
     def __init__(
         self,
@@ -25,7 +37,7 @@ class WikiSpider:
         resume=False,
         overwrite_existing=False,
     ):
-        self.base_url = base_url
+        self.base_url = self.normalize_url(base_url)
         self.allowed_prefix = "https://wiki.biligame.com/btd6/"
         self.output_dir = output_dir
         self.max_pages = max_pages
@@ -51,7 +63,7 @@ class WikiSpider:
         # 跟踪已访问的URL
         self.visited_urls = set()
         self.failed_urls = set()
-        self.to_visit = deque([base_url])
+        self.to_visit = deque([self.base_url])
         self.saved_files = set()  # 记录已保存的文件
         self.page_records = {}
         
@@ -88,10 +100,36 @@ class WikiSpider:
                 print(f"加载metadata.json失败: {e}")
     
         
+    def normalize_url(self, url, current_url=None):
+        """Return one canonical URL for each Wiki article.
+
+        Revision, redirect-control and tracking query strings used to create
+        duplicate crawl records that all collided at ``index.php.html``.
+        Canonical article URLs make source hashes stable for Markdown updates.
+        """
+        base = current_url or getattr(self, "base_url", url)
+        absolute = urljoin(base, url)
+        parsed = urlparse(absolute)
+        path = parsed.path
+        if path == "/btd6/index.php":
+            title = parse_qs(parsed.query).get("title", [""])[0].strip()
+            if title:
+                encoded_title = quote(unquote(title), safe="/:()（）·•,，_-.!！")
+                path = f"/btd6/{encoded_title}"
+            else:
+                return urlunparse(parsed._replace(fragment=""))
+        elif path.startswith("/btd6/"):
+            page_name = unquote(path[len("/btd6/") :])
+            encoded_title = quote(page_name, safe="/:()（）·•,，_-.!！")
+            path = f"/btd6/{encoded_title}"
+        return urlunparse(parsed._replace(path=path, query="", fragment=""))
+
     def is_valid_url(self, url):
         """检查URL是否有效"""
         if not url:
             return False
+
+        url = self.normalize_url(url)
 
         # 强约束：只允许抓取固定前缀下的页面
         if not url.startswith(self.allowed_prefix):
@@ -109,6 +147,12 @@ class WikiSpider:
         if any(url.lower().endswith(ext) for ext in excluded_extensions):
             return False
         
+        page_name = unquote(parsed.path[len("/btd6/") :]).strip("/")
+        if not page_name or any(
+            part.startswith(NOISY_NAMESPACES) for part in page_name.split("/")
+        ):
+            return False
+
         # 排除某些特殊页面
         excluded_keywords = ['edit', 'history', 'diff', 'action=']
         if any(keyword in url.lower() for keyword in excluded_keywords):
@@ -127,11 +171,8 @@ class WikiSpider:
             for link in soup.find_all('a', href=True):
                 href = link['href']
                 
-                # 转换相对URL为绝对URL
-                absolute_url = urljoin(url, href)
-                
-                # 移除fragment
-                absolute_url = absolute_url.split('#')[0]
+                # Resolve and canonicalize before de-duplication.
+                absolute_url = self.normalize_url(href, current_url=url)
                 
                 if self.is_valid_url(absolute_url):
                     links.add(absolute_url)
@@ -145,6 +186,7 @@ class WikiSpider:
         """保存网页内容到本地"""
         try:
             # 生成文件名
+            url = self.normalize_url(url)
             parsed = urlparse(url)
             path_parts = parsed.path.strip('/').split('/')
             
@@ -177,6 +219,7 @@ class WikiSpider:
             # 检查文件是否已存在
             if file_path_obj.exists() and not self.overwrite_existing:
                 status = "unchanged" if not changed else "changed_not_written"
+                previous_record = self.page_records.get(url, {})
                 self.page_records[url] = {
                     "url": url,
                     "path": relative_path,
@@ -186,6 +229,7 @@ class WikiSpider:
                     "status": status,
                     "fetched_at": utc_now_iso(),
                     "overwritten": False,
+                    "history": list(previous_record.get("history", []) or []),
                 }
                 print(f"⊘ 已存在: {file_path} ({status})")
                 return True  # 返回True但不覆盖
@@ -193,6 +237,16 @@ class WikiSpider:
             # 保存内容
             with open(file_path, 'w', encoding='utf-8') as f:
                 f.write(html_content)
+
+            previous_record = self.page_records.get(url, {})
+            history = list(previous_record.get("history", []) or [])
+            if existing_hash and changed:
+                history.append(
+                    {
+                        "sha256": existing_hash,
+                        "replaced_at": utc_now_iso(),
+                    }
+                )
 
             self.page_records[url] = {
                 "url": url,
@@ -203,6 +257,7 @@ class WikiSpider:
                 "status": "written" if changed else "unchanged_rewritten",
                 "fetched_at": utc_now_iso(),
                 "overwritten": existed_before,
+                "history": history,
             }
             
             action = "更新" if existing_hash and changed else "保存"
@@ -236,8 +291,8 @@ class WikiSpider:
             'visited_count': len(self.visited_urls),
             'failed_count': len(self.failed_urls),
             'total_attempted': len(self.visited_urls) + len(self.failed_urls),
-            'visited_urls': list(self.visited_urls),
-            'failed_urls': list(self.failed_urls),
+            'visited_urls': sorted(self.visited_urls),
+            'failed_urls': sorted(self.failed_urls),
             'updated_at': utc_now_iso(),
             'overwrite_existing': self.overwrite_existing,
             'pages': self.page_records,

@@ -4,13 +4,11 @@ import json
 import os
 import re
 import time
+from collections import Counter
 from dataclasses import dataclass
-from html import escape
 from pathlib import Path
 from typing import Iterable
 from urllib import error, request
-
-from bs4 import BeautifulSoup
 
 
 class LLMCleaningError(RuntimeError):
@@ -98,64 +96,102 @@ class LLMKnowledgeCleaner:
             raise ValueError("chunk_overlap_chars must be non-negative")
         self.config = config
 
-    def clean_html(self, html: str, *, title: str, source_path: str = "") -> str:
-        blocks = extract_readable_blocks(html)
-        if not blocks:
-            return html
+    def clean_markdown(
+        self,
+        markdown: str,
+        *,
+        title: str,
+        source_path: str = "",
+        protected_values: dict[str, str] | None = None,
+    ) -> str:
+        """Clean Markdown while treating structural/link tokens as immutable.
 
+        HTML links are resolved before this method is called.  The converter
+        replaces headings and complete Markdown links with tokens, then passes
+        their human-readable values here as context.  Exact token validation
+        prevents a successful-looking LLM response from silently breaking the
+        document graph.
+        """
+        protected_values = dict(protected_values or {})
+        expected_tokens = Counter(PROTECTED_TOKEN_RE.findall(markdown))
+        unknown_tokens = set(expected_tokens) - set(protected_values)
+        if unknown_tokens:
+            raise LLMCleaningError(
+                "Markdown 清洗包含未登记的保护 token: "
+                + ", ".join(sorted(unknown_tokens)[:5])
+            )
+
+        blocks = split_markdown_blocks(markdown)
         chunks = chunk_blocks(
             blocks,
             max_chars=self.config.max_chunk_chars,
-            overlap_chars=min(self.config.chunk_overlap_chars, self.config.max_chunk_chars // 4),
+            # Overlap is useful for plain-text extraction, but duplicates
+            # protected Markdown structures during a rewrite.
+            overlap_chars=0,
         )
+        if not chunks:
+            return markdown
+
         cleaned_chunks: list[str] = []
         total = len(chunks)
         for index, chunk in enumerate(chunks, start=1):
-            cleaned_chunks.append(
-                self.clean_chunk(
-                    chunk,
-                    title=title,
-                    source_path=source_path,
-                    chunk_index=index,
-                    chunk_count=total,
-                )
+            chunk_tokens = Counter(PROTECTED_TOKEN_RE.findall(chunk))
+            chunk_facts = Counter(FACT_ATOM_RE.findall(chunk))
+            token_legend = "\n".join(
+                f"- {token}: {protected_values[token]}"
+                for token in chunk_tokens
             )
+            messages = [
+                {
+                    "role": "system",
+                    "content": (
+                        "你是 BTD6 Wiki 的 Markdown 文档清洗器。只删除网页模板噪音、重复导航和无意义残片，"
+                        "并改善段落换行；禁止总结、补充事实、修改数值、改写结论或改变原文顺序。"
+                        "所有形如 @@KB...@@ 的 token 都代表已经由程序解析好的标题、文档链接或媒体引用，"
+                        "必须逐字保留在原有位置，不能删除、复制、改名或放进代码块。"
+                        "保留 Markdown 列表、表格和段落结构。只输出清洗后的 Markdown 正文，不要解释。"
+                    ),
+                },
+                {
+                    "role": "user",
+                    "content": (
+                        f"页面标题: {title or 'unknown'}\n"
+                        f"来源路径: {source_path or 'unknown'}\n"
+                        f"分块: {index}/{total}\n"
+                        "本块受保护 token 的含义如下（仅供理解，不要展开 token）：\n"
+                        f"{token_legend or '- 无'}\n\n"
+                        "请清洗下面的 Markdown：\n\n"
+                        f"{chunk}"
+                    ),
+                },
+            ]
+            cleaned = ""
+            validation_error: LLMCleaningError | None = None
+            semantic_attempts = max(1, min(self.config.max_retries + 1, 3))
+            for semantic_attempt in range(1, semantic_attempts + 1):
+                cleaned = normalize_markdown_cleaned_text(self._chat(messages))
+                validation_error = validate_markdown_chunk(
+                    source=chunk,
+                    cleaned=cleaned,
+                    expected_tokens=chunk_tokens,
+                    expected_facts=chunk_facts,
+                )
+                if validation_error is None:
+                    break
+                if semantic_attempt < semantic_attempts:
+                    messages[1]["content"] = (
+                        "上一次输出未通过程序校验："
+                        f"{validation_error}。请严格保留全部 token、数值和事实后重试。\n\n"
+                        + messages[1]["content"]
+                    )
+            if validation_error is not None:
+                raise validation_error
+            cleaned_chunks.append(cleaned)
 
-        cleaned_text = normalize_cleaned_text("\n\n".join(cleaned_chunks))
-        return render_cleaned_text_html(title=title, text=cleaned_text)
-
-    def clean_chunk(
-        self,
-        text: str,
-        *,
-        title: str,
-        source_path: str,
-        chunk_index: int,
-        chunk_count: int,
-    ) -> str:
-        messages = [
-            {
-                "role": "system",
-                "content": (
-                    "你是 BTD6 Wiki 知识库清洗器。你的任务是清洗噪音，保留事实，"
-                    "禁止总结、改写结论、补充外部知识或删除有效数据。"
-                    "必须保留所有数值、升级码、英文缩写、中文专名、版本号、价格、伤害、穿透、攻速、射程和表格行信息。"
-                    "删除导航、编辑入口、重复页脚、无意义图片文件名和页面模板噪音。"
-                    "输出纯文本，不要 Markdown 标题，不要代码块，不要解释。"
-                ),
-            },
-            {
-                "role": "user",
-                "content": (
-                    f"页面标题: {title or 'unknown'}\n"
-                    f"来源路径: {source_path or 'unknown'}\n"
-                    f"分块: {chunk_index}/{chunk_count}\n\n"
-                    "请清洗下面这段文本。保留原始事实和顺序，表格内容可整理为紧凑文本行。\n\n"
-                    f"{text}"
-                ),
-            },
-        ]
-        return self._chat(messages)
+        result = normalize_markdown_cleaned_text("\n\n".join(cleaned_chunks))
+        if Counter(PROTECTED_TOKEN_RE.findall(result)) != expected_tokens:
+            raise LLMCleaningError("LLM 清洗后的页面保护 token 校验失败")
+        return result
 
     def _chat(self, messages: list[dict[str, str]]) -> str:
         payload: dict[str, object] = {
@@ -205,48 +241,43 @@ class LLMKnowledgeCleaner:
         raise LLMCleaningError(f"LLM 清洗失败: {last_error}") from last_error
 
 
-def extract_readable_blocks(html: str) -> list[str]:
-    soup = BeautifulSoup(html, "html.parser")
-    for tag in soup(["script", "style", "noscript", "svg", "canvas", "iframe"]):
-        tag.decompose()
+PROTECTED_TOKEN_RE = re.compile(r"@@KB(?:HEADING|REF|MEDIA|BLOCK)_\d{6}@@")
+FACT_ATOM_RE = re.compile(
+    r"(?<![\w])(?:\d+(?:[.,:/-]\d+)*(?:%|倍|级|秒|帧|金币|猴币)?|[A-Z][A-Z0-9-]{1,})(?![\w])"
+)
 
-    block_tags = [
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "p",
-        "li",
-        "th",
-        "td",
-        "blockquote",
-        "pre",
-        "code",
-        "dt",
-        "dd",
-        "caption",
-    ]
-    blocks: list[str] = []
-    seen: set[str] = set()
-    for node in soup.find_all(block_tags):
-        if node.find_parent(block_tags):
-            continue
-        text = normalize_inline_text(node.get_text(" ", strip=True))
-        if not text:
-            continue
-        key = text.lower()
-        if key in seen:
-            continue
-        seen.add(key)
-        blocks.append(text)
 
-    if blocks:
-        return blocks
+def split_markdown_blocks(markdown: str) -> list[str]:
+    """Split Markdown on blank lines without flattening structural blocks."""
+    normalized = markdown.replace("\r\n", "\n").replace("\r", "\n").strip()
+    if not normalized:
+        return []
+    return [block.strip() for block in re.split(r"\n{2,}", normalized) if block.strip()]
 
-    fallback = normalize_inline_text((soup.body or soup).get_text(" ", strip=True))
-    return [fallback] if fallback else []
+
+def normalize_markdown_cleaned_text(text: str) -> str:
+    text = strip_code_fences(text).replace("\r\n", "\n").replace("\r", "\n")
+    text = re.sub(r"[ \t]+\n", "\n", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip()
+
+
+def validate_markdown_chunk(
+    *,
+    source: str,
+    cleaned: str,
+    expected_tokens: Counter[str],
+    expected_facts: Counter[str],
+) -> LLMCleaningError | None:
+    if Counter(PROTECTED_TOKEN_RE.findall(cleaned)) != expected_tokens:
+        return LLMCleaningError("LLM 修改了 Markdown 结构或引用 token，已拒绝该输出")
+    if Counter(FACT_ATOM_RE.findall(cleaned)) != expected_facts:
+        return LLMCleaningError("LLM 修改了数值、版本号或英文缩写，已拒绝该输出")
+    source_plain_len = len(PROTECTED_TOKEN_RE.sub("", source).strip())
+    cleaned_plain_len = len(PROTECTED_TOKEN_RE.sub("", cleaned).strip())
+    if source_plain_len >= 200 and cleaned_plain_len < source_plain_len * 0.55:
+        return LLMCleaningError("LLM 输出相对原文过短，疑似错误总结或删减")
+    return None
 
 
 def chunk_blocks(blocks: Iterable[str], *, max_chars: int, overlap_chars: int) -> list[str]:
@@ -318,39 +349,6 @@ def split_long_block(text: str, *, max_chars: int, overlap_chars: int) -> list[s
             break
         start = max(end - overlap, start + 1)
     return chunks
-
-
-def render_cleaned_text_html(*, title: str, text: str) -> str:
-    safe_title = escape(title or "wiki content")
-    paragraphs = [
-        f"<p>{escape(part)}</p>"
-        for part in re.split(r"\n{2,}", text)
-        if part.strip()
-    ]
-    body = "\n".join(paragraphs) if paragraphs else "<p></p>"
-    return (
-        "<!doctype html>\n"
-        "<html lang=\"zh-CN\">\n"
-        "<head>\n"
-        "  <meta charset=\"utf-8\">\n"
-        f"  <title>{safe_title}</title>\n"
-        "</head>\n"
-        "<body>\n"
-        f"<h1>{safe_title}</h1>\n"
-        f"{body}\n"
-        "</body>\n"
-        "</html>\n"
-    )
-
-
-def normalize_inline_text(text: str) -> str:
-    return re.sub(r"\s+", " ", text).strip()
-
-
-def normalize_cleaned_text(text: str) -> str:
-    lines = [normalize_inline_text(line) for line in text.splitlines()]
-    compact = "\n".join(line for line in lines if line)
-    return re.sub(r"\n{3,}", "\n\n", compact).strip()
 
 
 def strip_code_fences(text: str) -> str:

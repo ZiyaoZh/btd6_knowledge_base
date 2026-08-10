@@ -1,12 +1,13 @@
 ---
 title: "MOAB压制"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E5%8E%8B%E5%88%B6"
-source_path: "MOAB压制.html"
-source_sha256: "57c2c3e847b0d3b789d435fa68bd3b7e7c3f54ba6c42ee2efa4727534a7f3741"
-document_version: 2
+source_path: "MOAB%E5%8E%8B%E5%88%B6.html"
+source_sha256: "5ae37fddbb8573e07c732482330168842fd9da4d5994a35a1fe99ffd51d29b25"
+document_version: 3
 generator_version: "2"
-converted_at: "2026-07-28T10:16:59+00:00"
+converted_at: "2026-08-10T01:29:01+00:00"
 llm_cleaned: true
+source_fetched_at: "2026-08-10T01:22:05.985499+00:00"
 ---
 
 # MOAB压制
@@ -21,7 +22,7 @@ llm_cleaned: true
 - [图片](#图片)
 - [导航](#导航)
 
-[首页](./首页.md) [防御塔](./防御塔.md) [回旋镖猴](./回旋镖猴.md)
+[首页](./首页.md) > [防御塔](./防御塔.md) > [回旋镖猴](./回旋镖猴.md) > **MOAB压制**
 
 | [004-BoomerangMonkey.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:004-BoomerangMonkey.png) |  |
 | --- | --- |
@@ -39,6 +40,7 @@ llm_cleaned: true
 ### 升级效果
 
 增加重型凯莉回旋镖攻击：
+
 - 攻击间隔10秒，伤害1，对飞艇伤害+4，穿透200
 - 被击中的目标在0.1秒后可被重复击中
 - 每次击中飞艇都会令其后退2个单位
@@ -48,12 +50,19 @@ llm_cleaned: true
 ### 分支路线
 
 **1-0-4**
+
 重型凯莉回旋镖穿透+100
+
 **2-0-4**
+
 重型凯莉回旋镖穿透+120，后退距离+50%
+
 **0-1-4**
+
 重型凯莉回旋镖攻击间隔×80%
+
 **0-2-4**
+
 重型凯莉回旋镖攻击间隔×75%
 
 ## 详细数据

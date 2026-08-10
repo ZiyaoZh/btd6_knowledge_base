@@ -1,12 +1,13 @@
 ---
 title: "MOAB瘫痪"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E7%98%AB%E7%97%AA"
-source_path: "MOAB瘫痪.html"
-source_sha256: "87425f91ea4831a84703fb5176178119a86a60e41cd603e52654f19e3631d23e"
-document_version: 2
+source_path: "MOAB%E7%98%AB%E7%97%AA.html"
+source_sha256: "fc767324ee8c46e7838e5030aa81e8a2b98ae9d6270d1b6e2050c28b29378cca"
+document_version: 3
 generator_version: "2"
-converted_at: "2026-07-28T10:17:20+00:00"
+converted_at: "2026-08-10T01:30:47+00:00"
 llm_cleaned: true
+source_fetched_at: "2026-08-10T01:22:38.005555+00:00"
 ---
 
 # MOAB瘫痪
@@ -21,7 +22,7 @@ llm_cleaned: true
 - [图片](#图片)
 - [导航](#导航)
 
-[首页](./首页.md) > [防御塔](./防御塔.md) > [狙击手猴](./狙击手猴.md) > **MOAB瘫痪**
+[首页](./首页.md) > [防御塔](./防御塔.md) > [狙击手猴](./狙击手猴.md)
 
 | [400-SniperMonkey.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:400-SniperMonkey.png) |  |
 | --- | --- |
@@ -43,6 +44,7 @@ llm_cleaned: true
 ### 分支路线
 
 **4-2-0**
+
 弹片伤害+2，并且也可以眩晕飞艇，但眩晕飞艇的时间减少：MOAB持续2秒，BFB持续1秒，ZOMG和DDT持续0.5秒。
 
 ## 详细数据

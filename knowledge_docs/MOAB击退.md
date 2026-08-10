@@ -1,12 +1,13 @@
 ---
 title: "MOAB击退"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E5%87%BB%E9%80%80"
-source_path: "MOAB击退.html"
-source_sha256: "3c6b7aaf9f27ce80db170d440278451b4c6a0bf315c077607ec03e4ab77bf97e"
-document_version: 2
+source_path: "MOAB%E5%87%BB%E9%80%80.html"
+source_sha256: "81d352676e6b749779d613b4a2cdb7b7548287ccc406329eb95b77968feaa851"
+document_version: 3
 generator_version: "2"
-converted_at: "2026-07-28T10:16:58+00:00"
+converted_at: "2026-08-10T01:28:06+00:00"
 llm_cleaned: true
+source_fetched_at: "2026-08-10T01:21:03.975226+00:00"
 ---
 
 # MOAB击退
@@ -21,7 +22,7 @@ llm_cleaned: true
 - [图片](#图片)
 - [导航](#导航)
 
-[首页](./首页.md) [防御塔](./防御塔.md) [直升机飞行员](./直升机飞行员.md)
+[首页](./首页.md) > [防御塔](./防御塔.md) > [直升机飞行员](./直升机飞行员.md) > **MOAB击退**
 
 | [003-HeliPilot.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:003-HeliPilot.png) |  |
 | --- | --- |
@@ -39,17 +40,18 @@ llm_cleaned: true
 ### 升级效果
 
 可以推直升机射程内的一个飞艇，MOAB速度减为-30%，BFB减为11%，ZOMG和DDT速度减为75%。
-增加导弹攻击：始终攻击第一个目标，射程无限，攻击间隔3秒，伤害2，对陶瓷气球和飞艇伤害+2，穿透10，伤害类型爆炸。
+
+增加导弹攻击：始终攻击第一个目标，射程无限，攻击间隔3秒，伤害2，对陶瓷气球伤害+2，对飞艇伤害+5，穿透10，伤害类型爆炸。
+
 **对陶瓷气球的额外伤害不会对[恐怖气球](./恐怖气球.md)的外壳生效。**
 
 ### 分支路线
 
 **0-1-3**
+
 飞艇推动效果增加11%。
 
 ## 详细数据
-
-**此处的数据展示不能也不可能完全体现游戏内的所有机制，请配合其他信息使用**
 
 ### 分支路线
 

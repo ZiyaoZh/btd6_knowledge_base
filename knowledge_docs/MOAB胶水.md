@@ -1,12 +1,13 @@
 ---
 title: "MOAB胶水"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E8%83%B6%E6%B0%B4"
-source_path: "MOAB胶水.html"
-source_sha256: "3db017fae1ccfe4a5d861ab670884a37c4ff83f0b7b9ccc9a06c8a9e7cfb523d"
-document_version: 2
+source_path: "MOAB%E8%83%B6%E6%B0%B4.html"
+source_sha256: "3523228972a16b57c8a526555a4c266f1f72407f81763dd797d19c1f56d09543"
+document_version: 3
 generator_version: "2"
-converted_at: "2026-07-28T10:17:34+00:00"
+converted_at: "2026-08-10T01:30:05+00:00"
 llm_cleaned: true
+source_fetched_at: "2026-08-10T01:20:59.766339+00:00"
 ---
 
 # MOAB胶水
@@ -21,7 +22,7 @@ llm_cleaned: true
 - [导航](#导航)
 - [图片](#图片)
 
-[首页](./首页.md) > [防御塔](./防御塔.md) > [胶水炮手](./胶水炮手.md) > **MOAB胶水**<br>
+[首页](./首页.md) > [防御塔](./防御塔.md) > [胶水炮手](./胶水炮手.md) > **MOAB胶水**
 
 | [003-GlueGunner.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:003-GlueGunner.png) |  |
 | --- | --- |
@@ -39,16 +40,18 @@ llm_cleaned: true
 ### 升级效果
 
 可以瞄准并攻击飞艇，令其减速37.5%，但持续时间9秒。
+
 胶水等级改为5。
 
 ### 分支路线
 
 **2-0-3**
-胶水对飞艇伤害+4，但等级依然是2。这就很搞笑了
+
+胶水对飞艇伤害+9，但等级依然是2。这就很搞笑了
 
 ## 详细数据
 
-**此处的数据展示不能也不能完全体现游戏内的所有机制，请配合其他信息使用**
+**此处的数据展示不能也不可能完全体现游戏内的所有机制，请配合其他信息使用**
 
 ### 分支路线
 

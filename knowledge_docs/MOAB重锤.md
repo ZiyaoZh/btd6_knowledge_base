@@ -1,12 +1,13 @@
 ---
 title: "MOAB重锤"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E9%87%8D%E9%94%A4"
-source_path: "MOAB重锤.html"
-source_sha256: "f1fe19332f9087f5027227c953c7807610a0559855ffefa26dcee55e79b1ac7e"
-document_version: 2
+source_path: "MOAB%E9%87%8D%E9%94%A4.html"
+source_sha256: "656e55516ee75201df644baeb485e173c7d518f75682a98dfe78a192e9ae37a0"
+document_version: 3
 generator_version: "2"
-converted_at: "2026-07-28T10:17:31+00:00"
+converted_at: "2026-08-10T01:29:56+00:00"
 llm_cleaned: true
+source_fetched_at: "2026-08-10T01:21:36.460864+00:00"
 ---
 
 # MOAB重锤
@@ -15,8 +16,9 @@ llm_cleaned: true
 
 - [简介](#简介)
   - [升级效果](#升级效果)
-- [详细数据](#详细数据)
   - [分支路线](#分支路线)
+- [详细数据](#详细数据)
+  - [分支路线](#分支路线-1)
 - [图片](#图片)
 - [导航](#导航)
 
@@ -39,7 +41,15 @@ llm_cleaned: true
 
 射程+5，爆炸对飞艇伤害+15。
 
+### 分支路线
+
+**0-3-2**
+
+碎片对飞艇伤害+4。
+
 ## 详细数据
+
+**此处的数据展示不能也不可能完全体现游戏内的所有机制，请配合其他信息使用**
 
 ### 分支路线
 

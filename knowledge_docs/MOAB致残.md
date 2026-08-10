@@ -1,12 +1,13 @@
 ---
 title: "MOAB致残"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E8%87%B4%E6%AE%8B"
-source_path: "MOAB致残.html"
-source_sha256: "fbc8d769dbd4101fef274787e8dc7ce0ed2535b5983994fcc37c7c5bdbc00a58"
-document_version: 2
+source_path: "MOAB%E8%87%B4%E6%AE%8B.html"
+source_sha256: "ace176578b2f7ec62fec01b09abdba05e84221386ca1c1b419fe99672222db32"
+document_version: 3
 generator_version: "2"
-converted_at: "2026-07-28T10:17:47+00:00"
+converted_at: "2026-08-10T01:29:57+00:00"
 llm_cleaned: true
+source_fetched_at: "2026-08-10T01:20:48.216146+00:00"
 ---
 
 # MOAB致残
@@ -21,7 +22,7 @@ llm_cleaned: true
 - [图片](#图片)
 - [导航](#导航)
 
-[首页](./首页.md) [防御塔](./防御塔.md) [狙击手猴](./狙击手猴.md)
+[首页](./首页.md) > [防御塔](./防御塔.md) > [狙击手猴](./狙击手猴.md) > **MOAB致残**
 
 | [500-SniperMonkey.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:500-SniperMonkey.png) |  |
 | --- | --- |
@@ -39,17 +40,18 @@ llm_cleaned: true
 ### 升级效果
 
 子弹伤害增加至140，击中后额外产生一个穿透10，伤害28的爆炸，但不会眩晕。
+
 眩晕的持续时间增加：MOAB持续7秒，BFB持续6秒，ZOMG持续3秒，DDT持续4秒。同时在眩晕期间内的飞艇受到伤害+5。
+
 额外伤害效果对BAD也有效，持续0.75秒。
 
 ### 分支路线
 
 **5-2-0**
+
 弹片伤害+6，穿透+4，且致残时持续时间改为：MOAB持续4.5秒，BFB持续4秒，ZOMG持续2秒，DDT持续2.5秒，BAD持续0.5秒。
 
 ## 详细数据
-
-**此处的数据展示不能也不可能完全体现游戏内的所有机制，请配合其他信息使用**
 
 ### 分支路线
 

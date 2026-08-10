@@ -1,12 +1,13 @@
 ---
 title: "MOAB狂潮"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E7%8B%82%E6%BD%AE"
-source_path: "MOAB狂潮.html"
-source_sha256: "a4505c4d4e4d868f9e41182677c46a1a47b24c08e258555f15ea9865bdad025d"
-document_version: 2
+source_path: "MOAB%E7%8B%82%E6%BD%AE.html"
+source_sha256: "a12860ef8a2bc290b90c0a9684ece38621efbdbe2f176925bd0f68343b5d93f9"
+document_version: 3
 generator_version: "2"
-converted_at: "2026-07-28T10:17:10+00:00"
+converted_at: "2026-08-10T01:29:00+00:00"
 llm_cleaned: true
+source_fetched_at: "2026-08-10T01:19:51.457216+00:00"
 ---
 
 # MOAB狂潮
@@ -18,7 +19,7 @@ llm_cleaned: true
   - [回合](#回合)
   - [重试](#重试)
 
-[首页](./首页.md) > [任务](./任务.md) > **MOAB狂潮**<br>
+[首页](./首页.md) > [任务](./任务.md) > **MOAB狂潮**
 
 | [QuestIconMoabMadness.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:QuestIconMoabMadness.png) |  |
 | --- | --- |

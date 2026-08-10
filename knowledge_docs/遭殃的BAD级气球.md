@@ -1,12 +1,13 @@
 ---
 title: "遭殃的BAD级气球"
 source_url: "https://wiki.biligame.com/btd6/%E9%81%AD%E6%AE%83%E7%9A%84BAD%E7%BA%A7%E6%B0%94%E7%90%83"
-source_path: "遭殃的BAD级气球.html"
-source_sha256: "9384a23eb9eec41e8b2d8eaf114ae4742ed311966a7a30f65cc1f6037037babb"
-document_version: 2
+source_path: "%E9%81%AD%E6%AE%83%E7%9A%84BAD%E7%BA%A7%E6%B0%94%E7%90%83.html"
+source_sha256: "521be02167d832e475cbe15d50c7295b0f812dd693941c0ff2ba1242d061ed01"
+document_version: 3
 generator_version: "2"
-converted_at: "2026-07-28T10:36:33+00:00"
+converted_at: "2026-08-10T03:22:59+00:00"
 llm_cleaned: true
+source_fetched_at: "2026-08-10T01:19:50.179522+00:00"
 ---
 
 # 遭殃的BAD级气球
@@ -16,7 +17,7 @@ llm_cleaned: true
 - [任务机制](#任务机制)
 - [任务规则](#任务规则)
 
-[首页](./首页.md) > [任务](./任务.md) > **遭殃的BAD级气球**
+[首页](./首页.md) [任务](./任务.md)
 
 | [QuestIconStrikenBad.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:QuestIconStrikenBad.png) |  |
 | --- | --- |
@@ -33,6 +34,7 @@ llm_cleaned: true
 ## 任务机制
 
 游戏开始时，场上初始有如下防御塔：
+
 - 1级[格温多琳](./格温多琳.md)
 - 205[图钉塔](./图钉塔.md)
 - 420图钉塔

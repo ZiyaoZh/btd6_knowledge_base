@@ -1,12 +1,13 @@
 ---
 title: "MOAB消除器"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E6%B6%88%E9%99%A4%E5%99%A8"
-source_path: "MOAB消除器.html"
-source_sha256: "326582d0c0d7bd58be47f16c184fac61478eda153ee80539ab1cedcd64c6eaae"
-document_version: 2
+source_path: "MOAB%E6%B6%88%E9%99%A4%E5%99%A8.html"
+source_sha256: "d9bfd932560ea1ba64c2065235947728a5d738306d2efe1287f50223d6688bfd"
+document_version: 3
 generator_version: "2"
-converted_at: "2026-07-28T10:17:19+00:00"
+converted_at: "2026-08-10T01:29:26+00:00"
 llm_cleaned: true
+source_fetched_at: "2026-08-10T01:21:36.796330+00:00"
 ---
 
 # MOAB消除器
@@ -15,8 +16,9 @@ llm_cleaned: true
 
 - [简介](#简介)
   - [升级效果](#升级效果)
-- [详细数据](#详细数据)
   - [分支路线](#分支路线)
+- [详细数据](#详细数据)
+  - [分支路线](#分支路线-1)
 - [图片](#图片)
 - [导航](#导航)
 
@@ -28,7 +30,7 @@ llm_cleaned: true
 | **防御塔** | [大炮](./大炮.md) |
 | **中文名称** | MOAB消除器 |
 | **英文名称** | MOAB Eliminator |
-| **价格** | 28000 |
+| **价格** | 26000 |
 | **解锁经验** | 35000 |
 | **描述** | 对MOAB级气球造成巨大伤害，MOAB刺杀技能造成6倍伤害，有短暂冷却时间。 |
 | [←MOAB刺杀](./MOAB刺杀.md) [弹道歼灭导弹掩体→](./弹道歼灭导弹掩体.md) |  |
@@ -40,7 +42,15 @@ llm_cleaned: true
 爆炸现在每次对飞艇造成100伤害。
 MOAB刺杀冷却减为10秒，且炮弹伤害增至4500。
 
+### 分支路线
+
+**0-5-2**
+
+碎片对飞艇伤害+20。
+
 ## 详细数据
+
+**此处的数据展示不能也不可能完全体现游戏内的所有机制，请配合其他信息使用**
 
 ### 分支路线
 

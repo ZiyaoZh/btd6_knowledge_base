@@ -2,11 +2,12 @@
 title: "M.A.D"
 source_url: "https://wiki.biligame.com/btd6/M.A.D"
 source_path: "M.A.D.html"
-source_sha256: "6b5b830f38d79e5eab085d344afcd323d48586865773c2642ecb0cf12ad83e4c"
-document_version: 2
+source_sha256: "13bc01f4164765303c7177ed8c18f31f0a4ebc74ada91813de72df5915c83d2c"
+document_version: 3
 generator_version: "2"
-converted_at: "2026-07-28T10:16:42+00:00"
+converted_at: "2026-08-10T01:26:50+00:00"
 llm_cleaned: true
+source_fetched_at: "2026-08-10T01:20:49.414280+00:00"
 ---
 
 # M.A.D
@@ -38,6 +39,7 @@ llm_cleaned: true
 ### 升级效果
 
 火箭弹伤害0，对飞艇伤害+450，穿透+12，攻击间隔×3。火箭弹的爆炸伤害+1。
+
 火箭风暴穿透+10，对陶瓷气球伤害+4，对飞艇伤害+250。
 
 ## 详细数据

@@ -2,11 +2,12 @@
 title: "BOSS活动"
 source_url: "https://wiki.biligame.com/btd6/Boss%E6%B4%BB%E5%8A%A8"
 source_path: "Boss%E6%B4%BB%E5%8A%A8.html"
-source_sha256: "f518919c18a8d1352fd58e7e99e9f25202c2d8a840d49a4995dfd7e0a5fac2c7"
-document_version: 2
+source_sha256: "a108a0d6a0dd4c165c9e17d100158b9c55dacdcfc512784cd7b41bd03c872c3c"
+document_version: 3
 generator_version: "2"
-converted_at: "2026-07-28T10:16:29+00:00"
+converted_at: "2026-08-10T01:25:59+00:00"
 llm_cleaned: true
+source_fetched_at: "2026-08-10T01:23:18.857321+00:00"
 ---
 
 # BOSS活动
@@ -30,7 +31,7 @@ llm_cleaned: true
 - [注释](#注释)
 
 [首页](./首页.md) > [活动](./活动.md) > **BOSS活动**<br>
-本页面主要介绍BOSS活动及其相关内容<br>关于BOSS本身的特性，详见**[BOSS气球](./BOSS气球.md)**
+本页面主要介绍与BOSS相关的单人活动<br>关于BOSS本身的特性，详见**[BOSS气球](./BOSS气球.md)**<br>关于相关的团队活动，详见**[BOSS冲锋](./BOSS冲锋.md)**
 
 | [EventIconNoBoss.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:EventIconNoBoss.png) |  |
 | --- | --- |
@@ -44,7 +45,7 @@ BOSS活动是《气球塔防6》中的一个活动。
 
 一般情况下，BOSS活动开始于北京时间周六10:00，结束于北京时间周四11:00或10:00，在BOSS活动结束前1小时内不得再次进入BOSS游戏。BOSS活动关闭时，正在排位模式中游玩的玩家会被强制结束游戏；BOSS活动结束一个小时后，正在非排位模式中游玩的玩家也会被强制结束游戏。（所以千万不要在BOSS活动关闭后仍在挑战BOSS时用退出重进的方法重置本回合……）
 
-在一次BOSS活动中，玩家需要击破5个不同阶段的BOSS以取得最终的胜利。同时，每种BOSS还会有普通和精英模式供玩家挑战。击破5阶的普通BOSS后方可挑战精英BOSS。
+在一次BOSS活动中，玩家需要击破5个不同阶段的BOSS以取得最终的胜利。同时，每种BOSS还会有普通和精英模式供玩家挑战。如果玩家成功挑战某种BOSS的普通模式一次，则后续均可挑战该BOSS的精英模式。
 
 BOSS活动会挑选一个特定地图和一个特定BOSS，在BOSS原有的自定义回合的基础上再进行限制，例如限制英雄、防御塔种类，或者改变难度和起始回合等等。
 
@@ -57,8 +58,6 @@ BOSS活动会挑选一个特定地图和一个特定BOSS，在BOSS原有的自�
 - 生命值不能耗尽
 - BOSS没有到达路径尽头
 - 在BOSS出现后的20回合内
-
-现在的BOSS活动循环顺序一般为[布隆纳留斯](./布隆纳留斯.md)、[巫妖](./巫妖.md)、[漩涡](./漩涡.md)、[恐怖气球](./恐怖气球.md)、[菲茨](./菲茨.md)、[轰炸飞艇](./轰炸飞艇.md)。新的BOSS推出时会暂时打破这个循环，并连续出4次新BOSS的活动，第五次恢复正常循环。
 
 ### 排位模式
 
@@ -74,7 +73,7 @@ BOSS活动会挑选一个特定地图和一个特定BOSS，在BOSS原有的自�
 
 ### 超时计时器
 
-屏幕上有个超时计时器，当BOSS不在场时，当前回合气球全部出现后的(10+回合数×0.25)秒起超时计时器会开始计时，直到进入下一回合后暂停。超时计时器计时的过程中，所有获得金币的技能冷却直接停止。在排位模式中，计时器上的时间会计入总成绩。想拖回合赚钱？门儿都没有
+屏幕上有个超时计时器，当BOSS不在场时，当前回合气球全部出现后的(10+回合数×0.25)秒起超时计时器会开始计时，直到进入下一回合后暂停。超时计时器计时的过程中，所有获得金币的技能冷却直接停止。在排位模式中，计时器上的时间会计入总成绩。想拖回合赚钱？门儿没有
 
 ### 重试
 
@@ -98,29 +97,14 @@ BOSS活动会挑选一个特定地图和一个特定BOSS，在BOSS原有的自�
 
 在活动中，各种BOSS气球的回合相对于常规的回合均有变动。
 
-![BloonariusEventIcon.png](https://patchwiki.biligame.com/images/btd6/thumb/8/87/c2wwd0ahdza83qm4716urak1bohv377.png/35px-BloonariusEventIcon.png)![PhayzeEventIcon.png](https://patchwiki.biligame.com/images/btd6/thumb/f/f6/5q6pkhpqcjw07tnuwtel9096ddkoy12.png/35px-PhayzeEventIcon.png)![BlastapopoulosEventIcon.png](https://patchwiki.biligame.com/images/btd6/thumb/a/a7/1w31vcn2k6dqead2bzkxt1bo3myjk24.png/35px-BlastapopoulosEventIcon.png)![LychEventIcon.png](https://patchwiki.biligame.com/images/btd6/thumb/c/c1/8ksbqlay9f031n6ybci5e68mh1a0i0n.png/35px-LychEventIcon.png)![VortexEventIcon.png](https://patchwiki.biligame.com/images/btd6/thumb/9/97/ow0ayevobbugfeahl33glpcbiarte2u.png/35px-VortexEventIcon.png)![DreadbloonEventIcon.png](https://patchwiki.biligame.com/images/btd6/thumb/e/e9/mkxudoc0jxrzo8v1y03iiinr1xnfknm.png/35px-DreadbloonEventIcon.png)
+![BloonariusEventIcon.png](https://patchwiki.biligame.com/images/btd6/thumb/8/87/c2wwd0ahdza83qm4716urak1bohv377.png/35px-BloonariusEventIcon.png)![LychEventIcon.png](https://patchwiki.biligame.com/images/btd6/thumb/c/c1/8ksbqlay9f031n6ybci5e68mh1a0i0n.png/35px-LychEventIcon.png)![PhayzeEventIcon.png](https://patchwiki.biligame.com/images/btd6/thumb/f/f6/5q6pkhpqcjw07tnuwtel9096ddkoy12.png/35px-PhayzeEventIcon.png)![BlastapopoulosEventIcon.png](https://patchwiki.biligame.com/images/btd6/thumb/a/a7/1w31vcn2k6dqead2bzkxt1bo3myjk24.png/35px-BlastapopoulosEventIcon.png)![DiamondbackEventIcon.png](https://patchwiki.biligame.com/images/btd6/thumb/3/32/lunwd4ogli89isjmov2qrvgbbpbjuus.png/35px-DiamondbackEventIcon.png)![VortexEventIcon.png](https://patchwiki.biligame.com/images/btd6/thumb/9/97/ow0ayevobbugfeahl33glpcbiarte2u.png/35px-VortexEventIcon.png)![DreadbloonEventIcon.png](https://patchwiki.biligame.com/images/btd6/thumb/e/e9/mkxudoc0jxrzo8v1y03iiinr1xnfknm.png/35px-DreadbloonEventIcon.png)
 
 | 回合 | 变动 |
 | --- | --- |
 | 40 | 改为6个[Ceramic.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:Ceramic.png) |
 | 60 | 改为6个[MoabIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:MoabIcon.png) |
 | 80 | 改为6个[BfbIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BfbIcon.png) |
-| 100 | 改为15个[DdtIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DdtIcon.png)和10个[ZomgIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:ZomgIcon.png) |
-
-| 回合 | 变动 |
-| --- | --- |
-| 40 | 改为6个[Ceramic.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:Ceramic.png) |
-| 41 | 增加1个[MoabIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:MoabIcon.png) |
-| 42 | 增加1个[MoabIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:MoabIcon.png) |
-| 43 | 增加1个[MoabFortifiedIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:MoabFortifiedIcon.png) |
-| 44 | 增加2个[MoabIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:MoabIcon.png) |
-| 45 | 增加1个[MoabIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:MoabIcon.png)和1个[MoabFortifiedIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:MoabFortifiedIcon.png) |
-| 46 | 增加1个[MoabIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:MoabIcon.png)和1个[MoabFortifiedIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:MoabFortifiedIcon.png) |
-| 47 | 增加2个[MoabFortifiedIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:MoabFortifiedIcon.png) |
-| 48 | 增加2个[MoabFortifiedIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:MoabFortifiedIcon.png) |
-| 60 | 改为6个[MoabIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:MoabIcon.png) |
-| 80 | 改为6个[BfbIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BfbIcon.png) |
-| 100 | 改为10个[ZomgIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:ZomgIcon.png)和15个[DdtIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DdtIcon.png) |
+| 100 | 改为4个[ZomgIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:ZomgIcon.png)和6个[DdtIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DdtIcon.png) |
 
 | 回合 | 变动 |
 | --- | --- |
@@ -166,7 +150,7 @@ BOSS活动会挑选一个特定地图和一个特定BOSS，在BOSS原有的自�
 | 2 | 50猴币 |
 | 3 | 75猴币 + MOAB地雷 |
 | 4 | 100猴币 + 5奖杯 + 香蕉农夫 + 2阶Insta猴子 |
-| 5 | 125猴币 + 25奖杯 + 35收集物/科技机器人 + 3阶Insta猴子 + [BloonariusBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BloonariusBadge.png)/[LychBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:LychBadge.png)/[VortexBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:VortexBadge.png)/[DreadbloonBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DreadbloonBadge.png)/[PhayzeBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:PhayzeBadge.png)/[BlastapopoulosBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BlastapopoulosBadge.png) |
+| 5 | 125猴币 + 25奖杯 + 35收集物/科技机器人 + 3阶Insta猴子 + [BloonariusBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BloonariusBadge.png)/[LychBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:LychBadge.png)/[VortexBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:VortexBadge.png)/[DreadbloonBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DreadbloonBadge.png)/[PhayzeBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:PhayzeBadge.png)/[BlastapopoulosBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BlastapopoulosBadge.png)/[DiamondbackBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DiamondbackBadge.png) |
 
 | 等阶 | 奖励 |
 | --- | --- |
@@ -174,7 +158,7 @@ BOSS活动会挑选一个特定地图和一个特定BOSS，在BOSS原有的自�
 | 2 | 100猴币 |
 | 3 | 150猴币 + 5奖杯 + 金币天降 |
 | 4 | 200猴币 + 15奖杯 + 超猴侠风暴 + 3阶Insta猴子 |
-| 5 | 250猴币 + 50奖杯 + 70收集物/猴子士气提升 + 4阶Insta猴子 + [BloonariusEliteBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BloonariusEliteBadge.png)/[LychEliteBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:LychEliteBadge.png)/[VortexEliteBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:VortexEliteBadge.png)/[DreadbloonEliteBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DreadbloonEliteBadge.png)/[PhayzeEliteBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:PhayzeEliteBadge.png)/[BlastapopoulosEliteBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BlastapopoulosEliteBadge.png) |
+| 5 | 250猴币 + 50奖杯 + 70收集物/猴子士气提升 + 4阶Insta猴子 + [BloonariusEliteBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BloonariusEliteBadge.png)/[LychEliteBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:LychEliteBadge.png)/[VortexEliteBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:VortexEliteBadge.png)/[DreadbloonEliteBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DreadbloonEliteBadge.png)/[PhayzeEliteBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:PhayzeEliteBadge.png)/[BlastapopoulosEliteBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BlastapopoulosEliteBadge.png)/[DiamondbackEliteBadge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DiamondbackEliteBadge.png) |
 
 ### 排位奖励
 
@@ -245,6 +229,7 @@ BOSS挑战长期开放，以供玩家随时挑战BOSS，但不能是当前进行
 - [DreadbloonEventIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DreadbloonEventIcon.png)
 - [PhayzeEventIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:PhayzeEventIcon.png)
 - [BlastapopoulosEventIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BlastapopoulosEventIcon.png)
+- [DiamondbackEventIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DiamondbackEventIcon.png)
 
 ### 按钮
 
@@ -277,12 +262,7 @@ BOSS挑战长期开放，以供玩家随时挑战BOSS，但不能是当前进行
 - [首页](./首页.md)
 - [活动](./活动.md)
 - [BOSS气球](./BOSS气球.md)
-- [布隆纳留斯](./布隆纳留斯.md)
-- [巫妖](./巫妖.md)
-- [漩涡](./漩涡.md)
-- [恐怖气球](./恐怖气球.md)
-- [菲茨](./菲茨.md)
-- [轰炸飞艇](./轰炸飞艇.md)
+- [BOSS冲锋](./BOSS冲锋.md)
 - [力量](./力量.md)
 - [Insta猴子](./Insta猴子.md)
 - [双倍金币](./双倍金币.md)

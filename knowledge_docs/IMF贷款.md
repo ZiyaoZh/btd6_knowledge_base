@@ -1,12 +1,13 @@
 ---
 title: "IMF贷款"
 source_url: "https://wiki.biligame.com/btd6/IMF%E8%B4%B7%E6%AC%BE"
-source_path: "IMF贷款.html"
-source_sha256: "72974b4bd9cfcb23299480f682c8d707ff4cfd3184677d74689cc1ab0435b94a"
-document_version: 2
+source_path: "IMF%E8%B4%B7%E6%AC%BE.html"
+source_sha256: "2753d0108fe192fd506b5d92b3b95913f2d49a2cfdc82b70088d72b7e86a868a"
+document_version: 3
 generator_version: "2"
-converted_at: "2026-07-28T10:16:22+00:00"
+converted_at: "2026-08-10T01:26:26+00:00"
 llm_cleaned: true
+source_fetched_at: "2026-08-10T01:21:08.651720+00:00"
 ---
 
 # IMF贷款
@@ -38,12 +39,14 @@ llm_cleaned: true
 ### 升级效果
 
 存储金币上限+3000。
+
 获得贷款技能，冷却85秒：
-- 获得9000金币（不受其他影响）和等量数值的欠款
+
+- 获得9000金币和等量数值的欠款
   - 当IMF贷款存在欠款时，以任何方式获得的所有金币的50%用于偿还欠款
   - 直到其欠款全部偿还完成前，无法再次发动自身的贷款技能
   - 如果有多个IMF贷款存在欠款，则按照它们贷款技能发动的先后顺序依次偿还欠款
-- 每回合最多发动3次
+- 每回合最多发动2次
 - 只能在回合开始后的3分钟内发动
 
 ## 详细数据

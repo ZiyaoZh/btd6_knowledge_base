@@ -1,12 +1,13 @@
 ---
 title: "ZOMG来袭"
 source_url: "https://wiki.biligame.com/btd6/ZOMG%E6%9D%A5%E8%A2%AD"
-source_path: "ZOMG来袭.html"
-source_sha256: "c2ef7d3cb7db8087899bc816f52a8218865f670be2241206946e9adfcb8fdbed"
-document_version: 2
+source_path: "ZOMG%E6%9D%A5%E8%A2%AD.html"
+source_sha256: "0585fbbb61321b93273d160b345f885857a506a77579b8d30e24bcca5d780e0f"
+document_version: 3
 generator_version: "2"
-converted_at: "2026-07-28T10:17:56+00:00"
+converted_at: "2026-08-10T01:31:28+00:00"
 llm_cleaned: true
+source_fetched_at: "2026-08-10T01:20:18.553130+00:00"
 ---
 
 # ZOMG来袭
@@ -16,7 +17,7 @@ llm_cleaned: true
 - [任务机制](#任务机制)
 - [任务规则](#任务规则)
 
-[首页](./首页.md) > [任务](./任务.md) > **ZOMG来袭**<br>
+[首页](./首页.md) > [任务](./任务.md) > **ZOMG来袭**
 
 | [QuestIconZOMGRush.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:QuestIconZOMGRush.png) |  |
 | --- | --- |
@@ -33,9 +34,7 @@ llm_cleaned: true
 ## 任务机制
 
 游戏开始时出现一个ZOMG，且当外壳被击破后在入口处重新出现一个。回合间不能暂停。
-
 每4秒自动获得500金币。
-
 英雄在第一次放置时等级+9。
 
 ## 任务规则

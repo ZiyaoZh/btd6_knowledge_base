@@ -1,12 +1,13 @@
 ---
 title: "MOAB地雷"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E5%9C%B0%E9%9B%B7"
-source_path: "MOAB地雷.html"
-source_sha256: "5eb25b4c40f4e1a08bc05caa8bfa4613a1c9e8910335535c8187ac0b3e2f3c85"
-document_version: 2
+source_path: "MOAB%E5%9C%B0%E9%9B%B7.html"
+source_sha256: "26d328fbb4ccf36146d1668bc4ee332a586d6979aa8a4c5445950bac45696226"
+document_version: 3
 generator_version: "2"
-converted_at: "2026-07-28T10:17:16+00:00"
+converted_at: "2026-08-10T01:28:58+00:00"
 llm_cleaned: true
+source_fetched_at: "2026-08-10T01:23:20.356320+00:00"
 ---
 
 # MOAB地雷
@@ -19,7 +20,7 @@ llm_cleaned: true
 - [图片](#图片)
 - [导航](#导航)
 
-[首页](./首页.md) > [力量](./力量.md) > **MOAB地雷**<br>
+[首页](./首页.md) > [力量](./力量.md) > **MOAB地雷**
 
 | [MoabMineIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:MoabMineIcon.png) |  |
 | --- | --- |
@@ -50,7 +51,7 @@ llm_cleaned: true
 | **[力量](./力量.md)** |  |
 | --- | --- |
 | 免费获得 | **[超猴侠风暴](./超猴侠风暴.md)** • **[猴子士气提升](./猴子士气提升.md)** • **[财源滚滚](./财源滚滚.md)** • **[时间停止](./时间停止.md)** • **[金币天降](./金币天降.md)** • **[香蕉农夫](./香蕉农夫.md)** • **[浮桥](./浮桥.md)** • **[便携式湖](./便携式湖.md)** • **[路钉](./路钉.md)** • **[胶水陷阱](./胶水陷阱.md)** • **[迷彩侦测陷阱](./迷彩侦测陷阱.md)** • **MOAB地雷** • **[科技机器人](./科技机器人.md)** • **[充能图腾](./充能图腾.md)** • **[疯狂原始猴](./疯狂原始猴.md)** |
-| 付费获得 | **[战猫！](./战猫！.md)** • **[水晶剑](./水晶剑.md)** • **[浩劫法杖](./浩劫法杖.md)** |
+| 付费获得 | **[战猫！](./战猫！.md)** • **[水晶剑](./水晶剑.md)** • **[浩劫法杖](./浩劫法杖.md)** • **[力量之剑](./力量之剑.md)** |
 
 ## 相关文档
 
@@ -73,3 +74,4 @@ llm_cleaned: true
 - [战猫！](./战猫！.md)
 - [水晶剑](./水晶剑.md)
 - [浩劫法杖](./浩劫法杖.md)
+- [力量之剑](./力量之剑.md)

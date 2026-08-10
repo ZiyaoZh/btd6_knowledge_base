@@ -1,12 +1,13 @@
 ---
 title: "MOAB主宰"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E4%B8%BB%E5%AE%B0"
-source_path: "MOAB主宰.html"
-source_sha256: "93d0a7484d47828e158501a477a258686163119cfee593771eed9befc6438790"
-document_version: 2
+source_path: "MOAB%E4%B8%BB%E5%AE%B0.html"
+source_sha256: "b8fe3683c376b20ef1a490fc44e25835c169de8d2911702bccce8a5221d77b34"
+document_version: 3
 generator_version: "2"
-converted_at: "2026-07-28T10:16:44+00:00"
+converted_at: "2026-08-10T01:28:16+00:00"
 llm_cleaned: true
+source_fetched_at: "2026-08-10T01:21:58.635590+00:00"
 ---
 
 # MOAB主宰
@@ -21,7 +22,7 @@ llm_cleaned: true
 - [图片](#图片)
 - [导航](#导航)
 
-[首页](./首页.md) > [防御塔](./防御塔.md) > [回旋镖猴](./回旋镖猴.md) > **MOAB主宰**<br>
+[首页](./首页.md) > [防御塔](./防御塔.md) > [回旋镖猴](./回旋镖猴.md)
 
 | [005-BoomerangMonkey.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:005-BoomerangMonkey.png) |  |
 | --- | --- |
@@ -45,11 +46,10 @@ llm_cleaned: true
 ### 分支路线
 
 **2-0-5**
+
 回旋镖穿透+23，重型凯莉回旋镖爆炸范围+25，穿透+10。
 
 ## 详细数据
-
-**此处的数据展示不能也不可能完全体现游戏内的所有机制，请配合其他信息使用**
 
 ### 分支路线
 

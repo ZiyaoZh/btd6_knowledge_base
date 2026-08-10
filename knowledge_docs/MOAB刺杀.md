@@ -1,12 +1,13 @@
 ---
 title: "MOAB刺杀"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E5%88%BA%E6%9D%80"
-source_path: "MOAB刺杀.html"
-source_sha256: "dfa7029326050fc7b828cc10c58f358949d8afc1df1879e40b725a51ac00f4d6"
-document_version: 2
+source_path: "MOAB%E5%88%BA%E6%9D%80.html"
+source_sha256: "409f84aa612fbd7a7feeb0676881fee38213d904504df03d466d2a106cb80c0a"
+document_version: 3
 generator_version: "2"
-converted_at: "2026-07-28T10:16:58+00:00"
+converted_at: "2026-08-10T01:28:09+00:00"
 llm_cleaned: true
+source_fetched_at: "2026-08-10T01:21:34.474929+00:00"
 ---
 
 # MOAB刺杀
@@ -15,12 +16,13 @@ llm_cleaned: true
 
 - [简介](#简介)
   - [升级效果](#升级效果)
-- [详细数据](#详细数据)
   - [分支路线](#分支路线)
+- [详细数据](#详细数据)
+  - [分支路线](#分支路线-1)
 - [图片](#图片)
 - [导航](#导航)
 
-[首页](./首页.md) > [防御塔](./防御塔.md) > [大炮](./大炮.md) > **MOAB刺杀**
+[首页](./首页.md) > [防御塔](./防御塔.md) > [大炮](./大炮.md) > **MOAB刺杀**<br>
 
 | [040-BombShooter.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:040-BombShooter.png) |  |
 | --- | --- |
@@ -37,8 +39,15 @@ llm_cleaned: true
 
 ### 升级效果
 
-射程+5，爆炸对飞艇伤害+15，对陶瓷气球伤害+4。
+射程+5，爆炸对飞艇伤害+15。
+
 获得MOAB刺杀技能：瞄准场上的一个能造成伤害的飞艇并发射炮弹，对其造成750爆炸伤害（可以穿透飞艇外壳），且产生一个伤害3，穿透100的爆炸，冷却30秒。
+
+### 分支路线
+
+**0-4-2**
+
+碎片对飞艇伤害+5，技能击中目标时也会放出16个碎片。
 
 ## 详细数据
 

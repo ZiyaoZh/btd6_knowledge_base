@@ -2,12 +2,12 @@
 title: "MOAB消除器"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E6%B6%88%E9%99%A4%E5%99%A8"
 source_path: "MOAB%E6%B6%88%E9%99%A4%E5%99%A8.html"
-source_sha256: "d9bfd932560ea1ba64c2065235947728a5d738306d2efe1287f50223d6688bfd"
-document_version: 3
+source_sha256: "f83d2f328d21cc2f9a7e1d85636969430702b491f79ad958fc7767882d448509"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:29:26+00:00"
+converted_at: "2026-10-12T02:47:10+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:21:36.796330+00:00"
+source_fetched_at: "2026-10-12T02:43:01.452235+00:00"
 ---
 
 # MOAB消除器
@@ -40,6 +40,7 @@ source_fetched_at: "2026-08-10T01:21:36.796330+00:00"
 ### 升级效果
 
 爆炸现在每次对飞艇造成100伤害。
+
 MOAB刺杀冷却减为10秒，且炮弹伤害增至4500。
 
 ### 分支路线

@@ -2,12 +2,12 @@
 title: "MOAB胶水"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E8%83%B6%E6%B0%B4"
 source_path: "MOAB%E8%83%B6%E6%B0%B4.html"
-source_sha256: "3523228972a16b57c8a526555a4c266f1f72407f81763dd797d19c1f56d09543"
-document_version: 3
+source_sha256: "7ab060e69469fccfde362aa5c59d1a79827f7ea9d2d44931dad7b9025f73d8c2"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:30:05+00:00"
+converted_at: "2026-10-12T02:47:24+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:20:59.766339+00:00"
+source_fetched_at: "2026-10-12T02:43:41.873896+00:00"
 ---
 
 # MOAB胶水
@@ -39,7 +39,7 @@ source_fetched_at: "2026-08-10T01:20:59.766339+00:00"
 
 ### 升级效果
 
-可以瞄准并攻击飞艇，令其减速37.5%，但持续时间9秒。
+可以瞄准并攻击飞艇，令其减速37.5%，但持续时间6.75秒。
 
 胶水等级改为5。
 

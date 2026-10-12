@@ -2,12 +2,12 @@
 title: "MOAB狂潮"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E7%8B%82%E6%BD%AE"
 source_path: "MOAB%E7%8B%82%E6%BD%AE.html"
-source_sha256: "a12860ef8a2bc290b90c0a9684ece38621efbdbe2f176925bd0f68343b5d93f9"
-document_version: 3
+source_sha256: "839d232b02f0fc0b0611c4875fecedbcd8e6c91cefad5159dd3b32162dfc71cc"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:29:00+00:00"
+converted_at: "2026-10-12T02:47:08+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:19:51.457216+00:00"
+source_fetched_at: "2026-10-12T02:42:00.754771+00:00"
 ---
 
 # MOAB狂潮

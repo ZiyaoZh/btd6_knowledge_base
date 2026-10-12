@@ -2,12 +2,12 @@
 title: "MOAB主宰"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E4%B8%BB%E5%AE%B0"
 source_path: "MOAB%E4%B8%BB%E5%AE%B0.html"
-source_sha256: "b8fe3683c376b20ef1a490fc44e25835c169de8d2911702bccce8a5221d77b34"
-document_version: 3
+source_sha256: "a25525356e755bc17ff96b4ca53648859033c2ae3c94d09781f130bc0681a8d4"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:28:16+00:00"
+converted_at: "2026-10-12T02:46:50+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:21:58.635590+00:00"
+source_fetched_at: "2026-10-12T02:44:54.018248+00:00"
 ---
 
 # MOAB主宰
@@ -22,7 +22,7 @@ source_fetched_at: "2026-08-10T01:21:58.635590+00:00"
 - [图片](#图片)
 - [导航](#导航)
 
-[首页](./首页.md) > [防御塔](./防御塔.md) > [回旋镖猴](./回旋镖猴.md)
+[首页](./首页.md) > [防御塔](./防御塔.md) > [回旋镖猴](./回旋镖猴.md) > **MOAB主宰**
 
 | [005-BoomerangMonkey.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:005-BoomerangMonkey.png) |  |
 | --- | --- |
@@ -40,7 +40,9 @@ source_fetched_at: "2026-08-10T01:21:58.635590+00:00"
 ### 升级效果
 
 回旋镖攻速加倍，伤害+10，穿透+36。
+
 重型凯莉回旋镖穿透+100，对飞艇伤害+20，攻击间隔减至4秒，射程增至100，每次击中眩晕目标0.25秒，且可以对BAD发射。
+
 重型凯莉回旋镖不会返回，但消失时会产生伤害100，范围50，穿透50的爆炸，且爆炸令目标燃烧4秒，每1秒受到50伤害。
 
 ### 分支路线
@@ -50,6 +52,8 @@ source_fetched_at: "2026-08-10T01:21:58.635590+00:00"
 回旋镖穿透+23，重型凯莉回旋镖爆炸范围+25，穿透+10。
 
 ## 详细数据
+
+**此处的数据展示不能也不可能完全体现游戏内的所有机制，请配合其他信息使用**
 
 ### 分支路线
 

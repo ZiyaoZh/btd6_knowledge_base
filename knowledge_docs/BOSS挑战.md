@@ -2,12 +2,12 @@
 title: "BOSS挑战"
 source_url: "https://wiki.biligame.com/btd6/BOSS%E6%8C%91%E6%88%98"
 source_path: "BOSS%E6%8C%91%E6%88%98.html"
-source_sha256: "5fa4dd6d938f4c215af09da6058b17e6368df0c3c36dd0f595c3dbac45733667"
-document_version: 3
+source_sha256: "92fbb41ccfee4380563916d71d783234a3cfb16414dc2f1d714d657fe752f219"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:24:48+00:00"
+converted_at: "2026-10-12T02:46:06+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:20:37.475125+00:00"
+source_fetched_at: "2026-10-12T02:45:03.863405+00:00"
 ---
 
 # BOSS挑战
@@ -17,7 +17,7 @@ source_fetched_at: "2026-08-10T01:20:37.475125+00:00"
 - [简介](#简介)
   - [对战模式](#对战模式)
 
-[首页](./首页.md) > [活动](./活动.md) > [BOSS活动](./BOSS活动.md) > **BOSS挑战**
+[首页](./首页.md) > [活动](./活动.md) > [BOSS活动](./BOSS活动.md) > **BOSS挑战**<br>
 
 | [BossChallenge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BossChallenge.png) |  |
 | --- | --- |

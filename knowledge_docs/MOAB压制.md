@@ -2,12 +2,12 @@
 title: "MOAB压制"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E5%8E%8B%E5%88%B6"
 source_path: "MOAB%E5%8E%8B%E5%88%B6.html"
-source_sha256: "5ae37fddbb8573e07c732482330168842fd9da4d5994a35a1fe99ffd51d29b25"
-document_version: 3
+source_sha256: "a991e74935bba8f5031dd2f03a3f27b0e2919209f41fbe11402a80d5a946787e"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:29:01+00:00"
+converted_at: "2026-10-12T02:47:23+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:22:05.985499+00:00"
+source_fetched_at: "2026-10-12T02:44:57.213927+00:00"
 ---
 
 # MOAB压制
@@ -22,7 +22,7 @@ source_fetched_at: "2026-08-10T01:22:05.985499+00:00"
 - [图片](#图片)
 - [导航](#导航)
 
-[首页](./首页.md) > [防御塔](./防御塔.md) > [回旋镖猴](./回旋镖猴.md) > **MOAB压制**
+[首页](./首页.md) > [防御塔](./防御塔.md) > [回旋镖猴](./回旋镖猴.md) > **MOAB压制**<br>
 
 | [004-BoomerangMonkey.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:004-BoomerangMonkey.png) |  |
 | --- | --- |
@@ -50,19 +50,15 @@ source_fetched_at: "2026-08-10T01:22:05.985499+00:00"
 ### 分支路线
 
 **1-0-4**
-
 重型凯莉回旋镖穿透+100
 
 **2-0-4**
-
 重型凯莉回旋镖穿透+120，后退距离+50%
 
 **0-1-4**
-
 重型凯莉回旋镖攻击间隔×80%
 
 **0-2-4**
-
 重型凯莉回旋镖攻击间隔×75%
 
 ## 详细数据

@@ -2,12 +2,12 @@
 title: "MOAB击退"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E5%87%BB%E9%80%80"
 source_path: "MOAB%E5%87%BB%E9%80%80.html"
-source_sha256: "81d352676e6b749779d613b4a2cdb7b7548287ccc406329eb95b77968feaa851"
-document_version: 3
+source_sha256: "fd9fe0b8170eb5793f84acf40a62e7eea4b6fd09b13a78d21302a852d23125fd"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:28:06+00:00"
+converted_at: "2026-10-12T02:46:57+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:21:03.975226+00:00"
+source_fetched_at: "2026-10-12T02:43:44.754138+00:00"
 ---
 
 # MOAB击退
@@ -39,7 +39,7 @@ source_fetched_at: "2026-08-10T01:21:03.975226+00:00"
 
 ### 升级效果
 
-可以推直升机射程内的一个飞艇，MOAB速度减为-30%，BFB减为11%，ZOMG和DDT速度减为75%。
+可以推直升机射程内的一个飞艇，MOAB速度减为-30%，BFB减为11%，DDT减为75%。
 
 增加导弹攻击：始终攻击第一个目标，射程无限，攻击间隔3秒，伤害2，对陶瓷气球伤害+2，对飞艇伤害+5，穿透10，伤害类型爆炸。
 
@@ -52,6 +52,8 @@ source_fetched_at: "2026-08-10T01:21:03.975226+00:00"
 飞艇推动效果增加11%。
 
 ## 详细数据
+
+**此处的数据展示不能也不可能完全体现游戏内的所有机制，请配合其他信息使用**
 
 ### 分支路线
 

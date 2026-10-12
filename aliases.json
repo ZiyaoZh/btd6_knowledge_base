@@ -9,9 +9,13 @@
   "mermaid monkey": ["人鱼猴"],
   "天卫": ["Skywarden", "skywarden"],
   "skywarden": ["天卫"],
-  "丹迪猴": ["Dan D'Monke", "dan d'monke"],
-  "dan d'monke": ["丹迪猴"],
+  "丹迪猴": ["Dan D'Monke", "dan d'monke", "丹迪蒙克", "丹•迪蒙克"],
+  "dan d'monke": ["丹迪猴", "丹迪蒙克", "丹•迪蒙克"],
+  "丹迪蒙克": ["Dan D'Monke", "丹迪猴", "丹•迪蒙克"],
   "geraldo": ["杰拉尔多"],
   "adora": ["阿多拉"],
-  "sauda": ["萨乌达"]
+  "sauda": ["萨乌达"],
+  "shipcapture": ["夺船大战", "ship capture"],
+  "ship capture": ["夺船大战", "shipcapture"],
+  "夺船大战": ["ShipCapture", "Ship Capture"]
 }

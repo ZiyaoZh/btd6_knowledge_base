@@ -2,12 +2,12 @@
 title: "MOAB瘫痪"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E7%98%AB%E7%97%AA"
 source_path: "MOAB%E7%98%AB%E7%97%AA.html"
-source_sha256: "fc767324ee8c46e7838e5030aa81e8a2b98ae9d6270d1b6e2050c28b29378cca"
-document_version: 3
+source_sha256: "d519a49b65fa17527807cfcf0b2cd2568b6de4263464f632060e6d4d511a4d95"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:30:47+00:00"
+converted_at: "2026-10-12T02:47:16+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:22:38.005555+00:00"
+source_fetched_at: "2026-10-12T02:42:54.356140+00:00"
 ---
 
 # MOAB瘫痪
@@ -22,7 +22,7 @@ source_fetched_at: "2026-08-10T01:22:38.005555+00:00"
 - [图片](#图片)
 - [导航](#导航)
 
-[首页](./首页.md) > [防御塔](./防御塔.md) > [狙击手猴](./狙击手猴.md)
+[首页](./首页.md) > [防御塔](./防御塔.md) > [狙击手猴](./狙击手猴.md) > **MOAB瘫痪**
 
 | [400-SniperMonkey.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:400-SniperMonkey.png) |  |
 | --- | --- |
@@ -68,6 +68,7 @@ source_fetched_at: "2026-08-10T01:22:38.005555+00:00"
 | 路线1 | **[全金属弹壳](./全金属弹壳.md)** • **[大口径子弹](./大口径子弹.md)** • **[一击毙命](./一击毙命.md)** • **MOAB瘫痪** • **[MOAB致残](./MOAB致残.md)** |
 | 路线2 | **[夜视镜](./夜视镜.md)** • **[弹片射击](./弹片射击.md)** • **[跳弹](./跳弹.md)** • **[空投补给](./空投补给.md)** • **[精英狙击手](./精英狙击手.md)** |
 | 路线3 | **[快速射击](./快速射击（狙击手猴）.md)** • **[急速射击](./急速射击（狙击手猴）.md)** • **[半自动](./半自动.md)** • **[全自动步枪](./全自动步枪.md)** • **[精英防御者](./精英防御者.md)** |
+| [模范](./模范.md) | **[S.P.I.D.E.R Monkey](./S.P.I.D.E.R_Monkey.md)** |
 
 ## 相关文档
 
@@ -88,3 +89,5 @@ source_fetched_at: "2026-08-10T01:22:38.005555+00:00"
 - [半自动](./半自动.md)
 - [全自动步枪](./全自动步枪.md)
 - [精英防御者](./精英防御者.md)
+- [模范](./模范.md)
+- [S.P.I.D.E.R Monkey](./S.P.I.D.E.R_Monkey.md)

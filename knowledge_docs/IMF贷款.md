@@ -2,12 +2,12 @@
 title: "IMF贷款"
 source_url: "https://wiki.biligame.com/btd6/IMF%E8%B4%B7%E6%AC%BE"
 source_path: "IMF%E8%B4%B7%E6%AC%BE.html"
-source_sha256: "2753d0108fe192fd506b5d92b3b95913f2d49a2cfdc82b70088d72b7e86a868a"
-document_version: 3
+source_sha256: "4771b7340fdb86e95b49bf02a2828757be3e1b5e4efe97174179bd378c869cbc"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:26:26+00:00"
+converted_at: "2026-10-12T02:46:39+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:21:08.651720+00:00"
+source_fetched_at: "2026-10-12T02:45:18.920462+00:00"
 ---
 
 # IMF贷款
@@ -21,7 +21,7 @@ source_fetched_at: "2026-08-10T01:21:08.651720+00:00"
 - [图片](#图片)
 - [导航](#导航)
 
-[首页](./首页.md) > [防御塔](./防御塔.md) > [香蕉农场](./香蕉农场.md) > **IMF贷款**
+[首页](./首页.md) > [防御塔](./防御塔.md) > [香蕉农场](./香蕉农场.md) > **IMF贷款**<br>
 
 | [040-BananaFarm.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:040-BananaFarm.png) |  |
 | --- | --- |
@@ -41,7 +41,6 @@ source_fetched_at: "2026-08-10T01:21:08.651720+00:00"
 存储金币上限+3000。
 
 获得贷款技能，冷却85秒：
-
 - 获得9000金币和等量数值的欠款
   - 当IMF贷款存在欠款时，以任何方式获得的所有金币的50%用于偿还欠款
   - 直到其欠款全部偿还完成前，无法再次发动自身的贷款技能

@@ -2,12 +2,12 @@
 title: "M.A.D"
 source_url: "https://wiki.biligame.com/btd6/M.A.D"
 source_path: "M.A.D.html"
-source_sha256: "13bc01f4164765303c7177ed8c18f31f0a4ebc74ada91813de72df5915c83d2c"
-document_version: 3
+source_sha256: "a7c657bbab3a0da6dd159dcf32d1b440f4e4b1b1ceaeb056838686835842f926"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:26:50+00:00"
+converted_at: "2026-10-12T02:46:47+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:20:49.414280+00:00"
+source_fetched_at: "2026-10-12T02:41:15.351399+00:00"
 ---
 
 # M.A.D

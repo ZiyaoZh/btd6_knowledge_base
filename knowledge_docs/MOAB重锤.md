@@ -2,12 +2,12 @@
 title: "MOAB重锤"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E9%87%8D%E9%94%A4"
 source_path: "MOAB%E9%87%8D%E9%94%A4.html"
-source_sha256: "656e55516ee75201df644baeb485e173c7d518f75682a98dfe78a192e9ae37a0"
-document_version: 3
+source_sha256: "d3c03babf44dfdd69ad07a50b5c046952178c1a1ffbe5eedb8494d4a302fe07c"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:29:56+00:00"
+converted_at: "2026-10-12T02:47:34+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:21:36.460864+00:00"
+source_fetched_at: "2026-10-12T02:43:02.301672+00:00"
 ---
 
 # MOAB重锤
@@ -44,7 +44,6 @@ source_fetched_at: "2026-08-10T01:21:36.460864+00:00"
 ### 分支路线
 
 **0-3-2**
-
 碎片对飞艇伤害+4。
 
 ## 详细数据

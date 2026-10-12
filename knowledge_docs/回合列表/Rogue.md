@@ -2,12 +2,12 @@
 title: "回合列表/Rogue"
 source_url: "https://wiki.biligame.com/btd6/%E5%9B%9E%E5%90%88%E5%88%97%E8%A1%A8/Rogue"
 source_path: "%E5%9B%9E%E5%90%88%E5%88%97%E8%A1%A8/Rogue.html"
-source_sha256: "ee05f327b19181df6674f4f92d660f4f03df642682abcf2d984460abd7644c73"
-document_version: 3
+source_sha256: "cdf381bbbba7d772d44f49117041aeb2ba7897b776812dcee00b735601c0db82"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:57:27+00:00"
+converted_at: "2026-10-12T02:57:09+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:22:56.287549+00:00"
+source_fetched_at: "2026-10-12T02:41:26.707250+00:00"
 ---
 
 # 回合列表/Rogue
@@ -16,6 +16,7 @@ source_fetched_at: "2026-08-10T01:22:56.287549+00:00"
 **[默认](../回合列表.md)**
 **[替代气球回合](./替代气球回合.md)**
 **[强力气球回合](./强力气球回合.md)**
+**[精通模式](./精通模式.md)**
 **[BOSS冲锋](./BOSS冲锋.md)**
 **Rogue**
 **[边境传奇](./边境传奇.md)**
@@ -98,6 +99,7 @@ source_fetched_at: "2026-08-10T01:22:56.287549+00:00"
 - [默认](../回合列表.md)
 - [替代气球回合](./替代气球回合.md)
 - [强力气球回合](./强力气球回合.md)
+- [精通模式](./精通模式.md)
 - [BOSS冲锋](./BOSS冲锋.md)
 - [边境传奇](./边境传奇.md)
 - [随机回合](./随机回合.md)

@@ -2,12 +2,12 @@
 title: "MOAB粉碎者"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E7%B2%89%E7%A2%8E%E8%80%85"
 source_path: "MOAB%E7%B2%89%E7%A2%8E%E8%80%85.html"
-source_sha256: "44b9bfe0c4555d003ca6b944676ae90d787c11a4aa5ad08f0621ad02bb8332ee"
-document_version: 3
+source_sha256: "44b14b2b486bb4eb2888633b85e260196543011967daf5a34fd20b683b8139dc"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:29:36+00:00"
+converted_at: "2026-10-12T02:47:26+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:23:59.511413+00:00"
+source_fetched_at: "2026-10-12T02:43:23.775875+00:00"
 ---
 
 # MOAB粉碎者
@@ -21,7 +21,7 @@ source_fetched_at: "2026-08-10T01:23:59.511413+00:00"
 - [图片](#图片)
 - [导航](#导航)
 
-[首页](./首页.md) [防御塔](./防御塔.md) [刺钉工厂](./刺钉工厂.md)
+[首页](./首页.md) > [防御塔](./防御塔.md) > [刺钉工厂](./刺钉工厂.md) > **MOAB粉碎者**<br>
 
 | [030-SpikeFactory.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:030-SpikeFactory.png) |  |
 | --- | --- |

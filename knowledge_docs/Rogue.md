@@ -2,12 +2,12 @@
 title: "Rogue传奇"
 source_url: "https://wiki.biligame.com/btd6/Rogue"
 source_path: "Rogue.html"
-source_sha256: "aef464cfc7575e59010918fa5a927e89c1e3b3228e953f9a07dabe032f3e25fd"
-document_version: 3
+source_sha256: "32ef9562d624b1746c478c0000ed7b40a00f3ea6695ac536d19327bda208f314"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:31:41+00:00"
+converted_at: "2026-10-12T02:47:53+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:22:57.226144+00:00"
+source_fetched_at: "2026-10-12T02:41:27.059942+00:00"
 ---
 
 # Rogue传奇
@@ -50,6 +50,8 @@ source_fetched_at: "2026-08-10T01:22:57.226144+00:00"
 - [注释](#注释)
 
 [首页](./首页.md) > [传奇](./传奇.md) > **Rogue传奇**
+
+**本页面施工中**
 
 Rogue传奇是《气球塔防6》中的一个传奇。其提供了Roguelike类型的玩法。玩家需要在游戏中获得增益、击破气球，最后战胜最终BOSS。
 
@@ -316,7 +318,7 @@ Rogue传奇是《气球塔防6》中的一个传奇。其提供了Roguelike类�
 
 [RogueInfoIconMiniGame.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:RogueInfoIconMiniGame.png)
 
-一些小游戏。可能有多个计分规则。达到一定条件后可以获得相应稀有度的神器。
+一些小？游戏。可能有多个计分规则。达到一定条件后可以获得相应稀有度的神器。
 
 游戏失败不会失去生命。但无论是否获胜，后续均需要花费1生命重试。
 
@@ -444,7 +446,7 @@ BOSS的部分数值相比于活动中亦有变化：
 
 每一关的终点。玩家需要击败BOSS方可通过。但与BOSS活动不同的是BOSS被击败且死亡特效结束后立即胜利。
 
-第一关拥有普通BOSS的特性，第二关及以后都是精英BOSS的特性（[布隆纳留斯](./布隆纳留斯.md)/[巫妖](./巫妖.md)/[菱背](./菱背.md)除外）。BOSS的阶数等同于关卡数（最高5阶）。选择并获得提升的时机改为每次BOSS血量达到骷髅头时。
+第一关拥有普通BOSS的特性，第二关及以后都是精英BOSS的特性（[布隆纳留斯](./布隆纳留斯.md)除外）。BOSS的阶数等同于关卡数（最高5阶）。选择并获得提升的时机改为每次BOSS血量达到骷髅头时。
 
 通过最终BOSS后一定会从2个5阶Insta猴子和一个与当前BOSS对应的神器中选择一个并获得。如果BOSS神器已获得，则改为随机一个传奇稀有度的神器。然后获得一次提取一个已获得的神器的机会。提取后的神器会在当前战役中失去，但是可以在后续的战役中作为永久神器使用，也可以在当前战役的后续关卡中获得。
 
@@ -542,6 +544,8 @@ Rogue经验~~（棉花糖）~~是该玩法下的经验值，用于在经验商�
 - 每局游戏初始金币-15%
 - 提升获得的力量花费+8%
 
+除上述限制外，玩家可以自行选择各种诅咒，每个诅咒都对应一种限制和一定的诅咒积分。每有1诅咒积分，获得的Rogue经验则+1%。
+
 | 所有诅咒效果 |  |  |
 | --- | --- | --- |
 | 名称 | 诅咒积分 | 效果 |
@@ -564,8 +568,6 @@ Rogue经验~~（棉花糖）~~是该玩法下的经验值，用于在经验商�
 | [CurseChoiceStarved.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:CurseChoiceStarved.png) | 30 | 每次选择时选项数-1 |
 | [CurseLimitedResources.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:CurseLimitedResources.png) | 30 | 最大神器数量减为10 |
 | [CurseLowKnowledge.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:CurseLowKnowledge.png) | 35 | 禁用经验商店效果 |
-
-除上述限制外，玩家可以自行选择各种诅咒，每个诅咒都对应一种限制和一定的诅咒积分。每有1诅咒积分，获得的Rogue经验则+1%。
 
 ### 练习模式
 
@@ -638,7 +640,5 @@ Rogue经验~~（棉花糖）~~是该玩法下的经验值，用于在经验商�
 - [漩涡](./漩涡.md)
 - [一二杉](./地图.md#一二杉)
 - [布隆纳留斯](./布隆纳留斯.md)
-- [巫妖](./巫妖.md)
-- [菱背](./菱背.md)
 - [翼猴](./猴子知识.md)
 - [成就](./成就.md)

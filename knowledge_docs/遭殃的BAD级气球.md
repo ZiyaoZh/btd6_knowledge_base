@@ -2,12 +2,12 @@
 title: "遭殃的BAD级气球"
 source_url: "https://wiki.biligame.com/btd6/%E9%81%AD%E6%AE%83%E7%9A%84BAD%E7%BA%A7%E6%B0%94%E7%90%83"
 source_path: "%E9%81%AD%E6%AE%83%E7%9A%84BAD%E7%BA%A7%E6%B0%94%E7%90%83.html"
-source_sha256: "521be02167d832e475cbe15d50c7295b0f812dd693941c0ff2ba1242d061ed01"
-document_version: 3
+source_sha256: "d682e4782b87667984e46f3ea1c2811b17b547dae21ed04309e83a72803921d6"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T03:22:59+00:00"
+converted_at: "2026-10-12T03:06:33+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:19:50.179522+00:00"
+source_fetched_at: "2026-10-12T02:42:05.314750+00:00"
 ---
 
 # 遭殃的BAD级气球
@@ -17,7 +17,7 @@ source_fetched_at: "2026-08-10T01:19:50.179522+00:00"
 - [任务机制](#任务机制)
 - [任务规则](#任务规则)
 
-[首页](./首页.md) [任务](./任务.md)
+[首页](./首页.md) > [任务](./任务.md) > **遭殃的BAD级气球**
 
 | [QuestIconStrikenBad.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:QuestIconStrikenBad.png) |  |
 | --- | --- |

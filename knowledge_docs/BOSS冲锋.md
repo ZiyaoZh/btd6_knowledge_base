@@ -2,12 +2,12 @@
 title: "BOSS冲锋"
 source_url: "https://wiki.biligame.com/btd6/BOSS%E5%86%B2%E9%94%8B"
 source_path: "BOSS%E5%86%B2%E9%94%8B.html"
-source_sha256: "8e6d18317059d16fc3f93ee307804679e61012e3919109bde88666d3593deb24"
-document_version: 3
+source_sha256: "68d3bed321f82604b28bfbd3beeda44dea012c7e0bc1dca108d225b3ab730b95"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:24:24+00:00"
+converted_at: "2026-10-12T02:46:09+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:19:28.436744+00:00"
+source_fetched_at: "2026-10-12T02:40:33.841428+00:00"
 ---
 
 # BOSS冲锋

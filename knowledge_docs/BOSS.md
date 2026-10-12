@@ -2,12 +2,12 @@
 title: "BOSS气球"
 source_url: "https://wiki.biligame.com/btd6/BOSS"
 source_path: "BOSS.html"
-source_sha256: "5bd50d3a1db7ba2e3546213251aa458331088fa88218dd9ed8b5ab691745d05c"
-document_version: 3
+source_sha256: "a168d41dd93c104e8f50eb6a4fd899e8778fcc8c658b790f5f3dc95dd5081211"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:26:50+00:00"
+converted_at: "2026-10-12T02:46:37+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:24:08.728522+00:00"
+source_fetched_at: "2026-10-12T02:45:50.882074+00:00"
 ---
 
 # BOSS气球
@@ -43,9 +43,7 @@ source_fetched_at: "2026-08-10T01:24:08.728522+00:00"
 
 [首页](./首页.md) > [气球](./气球.md) > **BOSS气球**
 
-本页面主要介绍各个BOSS自身的特性。
-
-关于与BOSS气球有关的活动，详见**[BOSS活动](./BOSS活动.md)**和**[BOSS冲锋](./BOSS冲锋.md)**。
+本页面主要介绍各个BOSS自身的特性。关于与BOSS气球有关的活动，详见**[BOSS活动](./BOSS活动.md)**和**[BOSS冲锋](./BOSS冲锋.md)**。
 
 BOSS气球是《气球塔防6》中的一种特殊的气球。
 
@@ -85,7 +83,6 @@ BOSS气球均拥有这些标签：
 普通精英BOSS冲锋
 
 [/btd6/%E6%96%87%E4%BB%B6:BloonariusPortrait.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BloonariusPortrait.png)
-
 [/btd6/%E6%96%87%E4%BB%B6:BloonariusPortrait.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BloonariusPortrait.png)
 
 普通[BossSkullPipOn.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BossSkullPipOn.png)×3
@@ -112,7 +109,6 @@ BOSS气球均拥有这些标签：
 | 5 | [Rainbow.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:Rainbow.png)×25 | [Rainbow.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:Rainbow.png)×100 | [BadIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BadIcon.png)×1 |
 
 [/btd6/%E6%96%87%E4%BB%B6:BloonariusPortraitElite.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BloonariusPortraitElite.png)
-
 [/btd6/%E6%96%87%E4%BB%B6:BloonariusPortraitElite.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BloonariusPortraitElite.png)
 
 精英[BossSkullPipOn.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BossSkullPipOn.png)×7
@@ -145,6 +141,8 @@ BOSS气球均拥有这些标签：
 | 金币增长率 | +2.3% |
 | BOSS速度 | 0.6 |
 
+**内容待确认**
+
 **释放的气球**
 
 | 失去的血条数 | 受伤释放 | 失去血条释放 | 失去10血条释放 |
@@ -171,10 +169,10 @@ BOSS气球均拥有这些标签：
 
 BOSS在场时，场上所有防御塔售价-35%，BOSS死亡且死亡动画结束后解除。
 
-入场2秒时和之后每12秒，恢复自身的重生属性，并吸收100范围内的防御塔的非永久buff（详见下表），且每次解除灵魂状态时固定吸收一次
+入场2秒时和之后每12秒，恢复自身的重生属性，并吸收100范围内的防御塔的非永久buff（详见下表），且每次解除灵魂状态时固定吸收一次：
 
-- 英雄、力量和地图提供的加成不会被吸收。吸了那就不用想肯定是BUG
-- [炼金术士](./炼金术士.md)、[超频](./超频.md)提供的加成一定会被吸收。别分析了这是刻意的
+- 英雄、力量和地图提供的加成不会被吸收。吸了那就不用想肯定是BUG。
+- [炼金术士](./炼金术士.md)、[超频](./超频.md)提供的加成一定会被吸收。别分析了这是刻意的。
 
 ### 墓碑
 
@@ -193,7 +191,7 @@ BOSS入场10秒时和之后每18秒，在身后50个单位处放置一个墓碑�
 
 灵魂状态下，巫妖本体移动速度减半，但本体无敌，且不会回复生命。
 
-击破所有灵魂飞艇后解除灵魂状态
+击破所有灵魂飞艇后解除灵魂状态。
 
 **灵魂飞艇**
 
@@ -203,6 +201,8 @@ BOSS入场10秒时和之后每18秒，在身后50个单位处放置一个墓碑�
 
 主题曲：[Onslaught（突击）](http://game.bilibili.com/linkfilter/?url=https://youtu.be/YTsCbgoyNPU)[（B站搬运）](https://www.bilibili.com/video/BV1CP411f7Mg)
 
+普通精英BOSS冲锋
+
 | 巫妖可吸收的buff一览 |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- |
 | [FanClubIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:FanClubIcon.png)超猴侠粉丝会的变身 | [PlasmaMonkeyFanClubUpgradeIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:PlasmaMonkeyFanClubUpgradeIcon.png)等离子猴粉丝会的变身 | [TurbochargeUpgradeIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:TurbochargeUpgradeIcon.png)涡轮充能的技能 | [PermaChargeUpgradeIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:PermaChargeUpgradeIcon.png)永久强化的技能 | [OverchargeAAIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:OverchargeAAIcon.png)回旋镖模范的技能 | [BuffIconIcex5x.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BuffIconIcex5x.png)绝对零度的攻速增益 |
@@ -210,10 +210,7 @@ BOSS入场10秒时和之后每18秒，在身后50个单位处放置一个墓碑�
 | [BuffIconAlchemist5xx.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BuffIconAlchemist5xx.png)永久啤酒 | [TransformingTonicUpgradeIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:TransformingTonicUpgradeIcon.png)变身药水和强化变身 | [DirectedSpikesUpgradeIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DirectedSpikesUpgradeIcon.png)智能刺钉的回合开始时攻速提升 | [BuffIconVillagex4x.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BuffIconVillagex4x.png)战争号令 | [BuffIconHomelandDefense.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BuffIconHomelandDefense.png)国土防御 | [CleansingFoamUpgradeIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:CleansingFoamUpgradeIcon.png)清洁泡沫的回合开始时攻速提升 |
 | [BuffIconEngineerx4x.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BuffIconEngineerx4x.png)超频 | [BuffIconEngineerx5x.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BuffIconEngineerx5x.png)永久超频 | [PowerGloveAAIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:PowerGloveAAIcon.png)工程模范的超频 | [SpikeFactoryParagonControlledBurstAA.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:SpikeFactoryParagonControlledBurstAA.png)刺钉工厂模范的临时加攻速技能 |  |  |
 
-普通精英BOSS冲锋
-
 [/btd6/%E6%96%87%E4%BB%B6:LychPortrait.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:LychPortrait.png)
-
 [/btd6/%E6%96%87%E4%BB%B6:LychPortrait.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:LychPortrait.png)
 
 普通[BossSkullPipOn.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BossSkullPipOn.png)×5
@@ -261,7 +258,6 @@ BOSS入场10秒时和之后每18秒，在身后50个单位处放置一个墓碑�
 | 5 | 45000 | 18 |
 
 [/btd6/%E6%96%87%E4%BB%B6:LychPortraitElite.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:LychPortraitElite.png)
-
 [/btd6/%E6%96%87%E4%BB%B6:LychPortraitElite.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:LychPortraitElite.png)
 
 精英[BossSkullPipOn.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BossSkullPipOn.png)×5
@@ -310,6 +306,8 @@ BOSS入场10秒时和之后每18秒，在身后50个单位处放置一个墓碑�
 
 每失去1管，在主飞艇后面道路上生成墓碑。血每失去10管血，生成灵魂飞艇。
 
+**本章节施工中**
+
 ## 漩涡（Vortex）
 
 | “ | - 漩涡像闪电一般移动，并能加速其它气球！ - 当血量到达头骨时，漩涡释放风盾保护自己并释放冲击波眩晕周边的防御塔，然后在路径上倒退一段距离。 - 漩涡每隔一段时间释放气流消除所有射弹，包括放置在路径上的非力量射弹。 | ” |
@@ -331,7 +329,6 @@ BOSS入场10秒时和之后每18秒，在身后50个单位处放置一个墓碑�
 普通精英
 
 [/btd6/%E6%96%87%E4%BB%B6:VortexPortrait.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:VortexPortrait.png)
-
 [/btd6/%E6%96%87%E4%BB%B6:VortexPortrait.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:VortexPortrait.png)
 
 普通[BossSkullPipOn.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BossSkullPipOn.png)×3
@@ -358,7 +355,6 @@ BOSS入场10秒时和之后每18秒，在身后50个单位处放置一个墓碑�
 | 5 | 27 | 80 |
 
 [/btd6/%E6%96%87%E4%BB%B6:VortexPortraitElite.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:VortexPortraitElite.png)
-
 [/btd6/%E6%96%87%E4%BB%B6:VortexPortraitElite.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:VortexPortraitElite.png)
 
 精英[BossSkullPipOn.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BossSkullPipOn.png)×7
@@ -396,7 +392,7 @@ BOSS出场时自带陶瓷护甲。当护甲被击破后露出本体，本体具�
 ### 头骨
 
 - 陶瓷护甲重新出现
-- 持续召唤岩石气球,直到陶瓷护甲被击破，且开始的5秒内额外召唤更密集的岩石气球
+- 持续召唤岩石气球，直到陶瓷护甲被击破，且开始的5秒内额外召唤更密集的岩石气球
 - 按照初级→军事→魔法→支援的顺序切换当前免疫的防御塔的类别
 
 #### 岩石气球
@@ -408,7 +404,6 @@ BOSS出场时自带陶瓷护甲。当护甲被击破后露出本体，本体具�
 普通精英BOSS冲锋
 
 [/btd6/%E6%96%87%E4%BB%B6:DreadbloonPortrait.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DreadbloonPortrait.png)
-
 [/btd6/%E6%96%87%E4%BB%B6:DreadbloonPortrait.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DreadbloonPortrait.png)
 
 普通[BossSkullPipOn.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BossSkullPipOn.png)×3
@@ -456,7 +451,6 @@ BOSS出场时自带陶瓷护甲。当护甲被击破后露出本体，本体具�
 | 5 | 20000 | 25 | 18 | 19 | 2 |
 
 [/btd6/%E6%96%87%E4%BB%B6:DreadbloonPortraitElite.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DreadbloonPortraitElite.png)
-
 [/btd6/%E6%96%87%E4%BB%B6:DreadbloonPortraitElite.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DreadbloonPortraitElite.png)
 
 精英[BossSkullPipOn.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BossSkullPipOn.png)×7
@@ -540,7 +534,6 @@ BOSS拥有迷彩属性，可以消除。出场时，产生一个现实之盾，�
 普通精英BOSS冲锋
 
 [/btd6/%E6%96%87%E4%BB%B6:PhayzePortrait.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:PhayzePortrait.png)
-
 [/btd6/%E6%96%87%E4%BB%B6:PhayzePortrait.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:PhayzePortrait.png)
 
 普通[BossSkullPipOn.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BossSkullPipOn.png)×3
@@ -575,7 +568,6 @@ BOSS拥有迷彩属性，可以消除。出场时，产生一个现实之盾，�
 | 1-5 | 1.1× | 1.15× | 1.2× |  |  |
 
 [/btd6/%E6%96%87%E4%BB%B6:PhayzePortraitElite.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:PhayzePortraitElite.png)
-
 [/btd6/%E6%96%87%E4%BB%B6:PhayzePortraitElite.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:PhayzePortraitElite.png)
 
 精英[BossSkullPipOn.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BossSkullPipOn.png)×5
@@ -690,7 +682,6 @@ BOSS有一个热量条，每次被击中后会增加或减少热量，且部分�
 普通精英BOSS冲锋
 
 [/btd6/%E6%96%87%E4%BB%B6:BlastapopoulosPortrait.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BlastapopoulosPortrait.png)
-
 [/btd6/%E6%96%87%E4%BB%B6:BlastapopoulosPortrait.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BlastapopoulosPortrait.png)
 
 普通[BossSkullPipOn.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BossSkullPipOn.png)×5
@@ -727,7 +718,6 @@ BOSS有一个热量条，每次被击中后会增加或减少热量，且部分�
 | 5 | 2 |
 
 [/btd6/%E6%96%87%E4%BB%B6:BlastapopoulosPortraitElite.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BlastapopoulosPortraitElite.png)
-
 [/btd6/%E6%96%87%E4%BB%B6:BlastapopoulosPortraitElite.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BlastapopoulosPortraitElite.png)
 
 精英[BossSkullPipOn.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BossSkullPipOn.png)×7
@@ -793,7 +783,6 @@ BOSS尾部有一个护甲，有护甲时，尾部拥有强化属性。尾部的�
 普通精英BOSS冲锋
 
 [/btd6/%E6%96%87%E4%BB%B6:DiamondbackPortrait.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DiamondbackPortrait.png)
-
 [/btd6/%E6%96%87%E4%BB%B6:DiamondbackPortrait.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DiamondbackPortrait.png)
 
 普通[BossSkullPipOn.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BossSkullPipOn.png)×5
@@ -830,7 +819,6 @@ BOSS尾部有一个护甲，有护甲时，尾部拥有强化属性。尾部的�
 | 5 | 80 | 20 |
 
 [/btd6/%E6%96%87%E4%BB%B6:DiamondbackPortraitElite.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DiamondbackPortraitElite.png)
-
 [/btd6/%E6%96%87%E4%BB%B6:DiamondbackPortraitElite.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DiamondbackPortraitElite.png)
 
 精英[BossSkullPipOn.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BossSkullPipOn.png)×7
@@ -866,6 +854,8 @@ BOSS尾部有一个护甲，有护甲时，尾部拥有强化属性。尾部的�
 | 4 | 80 | 30 |
 | 5 | 100 | 30 |
 
+**本章节施工中**
+
 ## 图片
 
 ### 立绘
@@ -886,6 +876,7 @@ BOSS尾部有一个护甲，有护甲时，尾部拥有强化属性。尾部的�
 - [DiamondbackPortraitElite.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:DiamondbackPortraitElite.png)
 
 **战败立绘**
+
 - [BloonariusPortraitDefeat.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BloonariusPortraitDefeat.png)
 - [BloonariusPortraitEliteDefeat.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:BloonariusPortraitEliteDefeat.png)
 - [LychPortraitDefeat.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:LychPortraitDefeat.png)

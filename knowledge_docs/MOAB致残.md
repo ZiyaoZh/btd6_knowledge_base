@@ -2,12 +2,12 @@
 title: "MOAB致残"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E8%87%B4%E6%AE%8B"
 source_path: "MOAB%E8%87%B4%E6%AE%8B.html"
-source_sha256: "ace176578b2f7ec62fec01b09abdba05e84221386ca1c1b419fe99672222db32"
-document_version: 3
+source_sha256: "b2bedc3e90fbadeac40165874aecd872d991b4032a4ad8a9519a685176e67148"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:29:57+00:00"
+converted_at: "2026-10-12T02:47:26+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:20:48.216146+00:00"
+source_fetched_at: "2026-10-12T02:41:08.050386+00:00"
 ---
 
 # MOAB致残
@@ -53,6 +53,8 @@ source_fetched_at: "2026-08-10T01:20:48.216146+00:00"
 
 ## 详细数据
 
+**此处的数据展示不能也不可能完全体现游戏内的所有机制，请配合其他信息使用**
+
 ### 分支路线
 
 510520501502
@@ -70,6 +72,7 @@ source_fetched_at: "2026-08-10T01:20:48.216146+00:00"
 | 路线1 | **[全金属弹壳](./全金属弹壳.md)** • **[大口径子弹](./大口径子弹.md)** • **[一击毙命](./一击毙命.md)** • **[MOAB瘫痪](./MOAB瘫痪.md)** • **MOAB致残** |
 | 路线2 | **[夜视镜](./夜视镜.md)** • **[弹片射击](./弹片射击.md)** • **[跳弹](./跳弹.md)** • **[空投补给](./空投补给.md)** • **[精英狙击手](./精英狙击手.md)** |
 | 路线3 | **[快速射击](./快速射击（狙击手猴）.md)** • **[急速射击](./急速射击（狙击手猴）.md)** • **[半自动](./半自动.md)** • **[全自动步枪](./全自动步枪.md)** • **[精英防御者](./精英防御者.md)** |
+| [模范](./模范.md) | **[S.P.I.D.E.R Monkey](./S.P.I.D.E.R_Monkey.md)** |
 
 ## 相关文档
 
@@ -90,3 +93,5 @@ source_fetched_at: "2026-08-10T01:20:48.216146+00:00"
 - [半自动](./半自动.md)
 - [全自动步枪](./全自动步枪.md)
 - [精英防御者](./精英防御者.md)
+- [模范](./模范.md)
+- [S.P.I.D.E.R Monkey](./S.P.I.D.E.R_Monkey.md)

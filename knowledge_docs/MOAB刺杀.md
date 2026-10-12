@@ -2,12 +2,12 @@
 title: "MOAB刺杀"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E5%88%BA%E6%9D%80"
 source_path: "MOAB%E5%88%BA%E6%9D%80.html"
-source_sha256: "409f84aa612fbd7a7feeb0676881fee38213d904504df03d466d2a106cb80c0a"
-document_version: 3
+source_sha256: "f76cb35b431ea55b6fc3d491ee7c788e73fb2cb047f11b74060cb7faa7ed0944"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:28:09+00:00"
+converted_at: "2026-10-12T02:46:57+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:21:34.474929+00:00"
+source_fetched_at: "2026-10-12T02:43:00.872537+00:00"
 ---
 
 # MOAB刺杀
@@ -22,7 +22,7 @@ source_fetched_at: "2026-08-10T01:21:34.474929+00:00"
 - [图片](#图片)
 - [导航](#导航)
 
-[首页](./首页.md) > [防御塔](./防御塔.md) > [大炮](./大炮.md) > **MOAB刺杀**<br>
+[首页](./首页.md) > [防御塔](./防御塔.md) > [大炮](./大炮.md) > **MOAB刺杀**
 
 | [040-BombShooter.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:040-BombShooter.png) |  |
 | --- | --- |

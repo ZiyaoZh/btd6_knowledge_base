@@ -2,12 +2,12 @@
 title: "MOAB地雷"
 source_url: "https://wiki.biligame.com/btd6/MOAB%E5%9C%B0%E9%9B%B7"
 source_path: "MOAB%E5%9C%B0%E9%9B%B7.html"
-source_sha256: "26d328fbb4ccf36146d1668bc4ee332a586d6979aa8a4c5445950bac45696226"
-document_version: 3
+source_sha256: "d2682ff49773cdf3987f95d151f83584813cb9b7efdf9c6816b4d3b097108c02"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:28:58+00:00"
+converted_at: "2026-10-12T02:47:02+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:23:20.356320+00:00"
+source_fetched_at: "2026-10-12T02:45:11.740500+00:00"
 ---
 
 # MOAB地雷
@@ -20,7 +20,7 @@ source_fetched_at: "2026-08-10T01:23:20.356320+00:00"
 - [图片](#图片)
 - [导航](#导航)
 
-[首页](./首页.md) > [力量](./力量.md) > **MOAB地雷**
+[首页](./首页.md) > [力量](./力量.md) > **MOAB地雷**<br>
 
 | [MoabMineIcon.png](https://wiki.biligame.com/btd6/%E6%96%87%E4%BB%B6:MoabMineIcon.png) |  |
 | --- | --- |

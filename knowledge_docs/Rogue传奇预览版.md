@@ -2,12 +2,12 @@
 title: "Rogue传奇预览版"
 source_url: "https://wiki.biligame.com/btd6/Rogue%E4%BC%A0%E5%A5%87%E9%A2%84%E8%A7%88%E7%89%88"
 source_path: "Rogue%E4%BC%A0%E5%A5%87%E9%A2%84%E8%A7%88%E7%89%88.html"
-source_sha256: "9e05434c738717f3357ebbb5e554797c8d3afe27b162334a2c70dd2d96498be0"
-document_version: 3
+source_sha256: "c51f82290167ce5c4ce20f0e31733b1b5b2a0a150f20c54be960feefb44fe484"
+document_version: 4
 generator_version: "2"
-converted_at: "2026-08-10T01:30:40+00:00"
+converted_at: "2026-10-12T02:47:46+00:00"
 llm_cleaned: true
-source_fetched_at: "2026-08-10T01:19:50.768479+00:00"
+source_fetched_at: "2026-10-12T02:42:02.153696+00:00"
 ---
 
 # Rogue传奇预览版
